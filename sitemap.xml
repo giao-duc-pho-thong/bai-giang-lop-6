@@ -572,13 +572,13 @@
   </url>
   <url>
     <loc>https://giao-duc-pho-thong.github.io/bai-giang-lop-6/bai-tap/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://giao-duc-pho-thong.github.io/bai-giang-lop-6/bai-tap/ngu-van/ngu-van-lop-6-on-tap-cuoi-ki-1-luyen-tap.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -619,6 +619,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://giao-duc-pho-thong.github.io/bai-giang-lop-6/bai-tap/toan/toan-lop-6-on-tap-cuoi-ki-1-thcs-dong-hai-luyen-tap.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://giao-duc-pho-thong.github.io/bai-giang-lop-6/bai-tap/toan/toan-lop-6-on-tap-giua-ki-1-luyen-tap.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -638,13 +644,13 @@
   </url>
   <url>
     <loc>https://giao-duc-pho-thong.github.io/bai-giang-lop-6/kiem-tra/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://giao-duc-pho-thong.github.io/bai-giang-lop-6/kiem-tra/giao-vien.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -878,7 +884,7 @@
   </url>
   <url>
     <loc>https://giao-duc-pho-thong.github.io/bai-giang-lop-6/kiem-tra/toan-lop-6-cau-truc-de-so-01.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -891,6 +897,24 @@
   <url>
     <loc>https://giao-duc-pho-thong.github.io/bai-giang-lop-6/kiem-tra/toan-lop-6-kiem-tra-cuoi-ki-1-de-so-02.html</loc>
     <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://giao-duc-pho-thong.github.io/bai-giang-lop-6/kiem-tra/toan-lop-6-kiem-tra-cuoi-ki-1-de-so-03.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://giao-duc-pho-thong.github.io/bai-giang-lop-6/kiem-tra/toan-lop-6-kiem-tra-cuoi-ki-1-de-so-04.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://giao-duc-pho-thong.github.io/bai-giang-lop-6/kiem-tra/toan-lop-6-kiem-tra-cuoi-ki-1-de-so-05.html</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -998,7 +1022,7 @@
   </url>
   <url>
     <loc>https://giao-duc-pho-thong.github.io/bai-giang-lop-6/so-do-trang.html</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

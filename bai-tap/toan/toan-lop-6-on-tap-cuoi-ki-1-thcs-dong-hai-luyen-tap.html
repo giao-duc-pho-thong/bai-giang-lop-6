@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện tập Toán 6 – Ôn tập cuối học kì I – THCS Đông Hải</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--ink:#1f2430;--muted:#5c6577;--line:#dfe4ee;--brand:#2f6fdb;--brand-soft:#e8f0ff;
+--green:#0f9d76;--green-soft:#e3f6ef;--red:#d64545;--red-soft:#fdeceb;--warm:#f59e0b;--warm-soft:#fff6e5;--purple:#7c5cd6;--purple-soft:#f1ecff}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header.top{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:.55rem .8rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+header.top h1{font-size:1rem;margin:0;flex:1 1 auto}
+header.top button{font-size:.85rem;padding:.4rem .7rem}
+main{max-width:760px;margin:0 auto;padding:.8rem .8rem 4rem}
+.man{display:none}.man.hien{display:block}
+.the{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem 1rem;margin:.8rem 0;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.the h3{margin:.1rem 0 .5rem;font-size:1.05rem;color:var(--brand)}
+.the table{width:100%;border-collapse:collapse;font-size:.93rem;margin:.4rem 0}
+.the th,.the td{border:1px solid var(--line);padding:.35rem .45rem;text-align:left;vertical-align:top}
+.the th{background:var(--brand-soft)}
+.the ul{padding-left:1.2rem;margin:.3rem 0}
+.luu-y{background:var(--warm-soft);border-left:4px solid var(--warm);padding:.5rem .7rem;border-radius:8px;margin:.5rem 0 0}
+button{font-family:inherit;font-size:1rem;border:0;border-radius:12px;padding:.75rem 1.1rem;cursor:pointer;background:var(--brand);color:#fff;font-weight:600}
+button:disabled{background:#b9c3d6;cursor:not-allowed}
+button.phu{background:#fff;color:var(--brand);border:2px solid var(--brand)}
+button.xam{background:#eef1f6;color:var(--ink)}
+button.do{background:var(--red)}
+.hang{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.hang button{flex:1 1 auto}
+#nutBatDau{width:100%;font-size:1.1rem;padding:1rem}
+.goi-cuon{text-align:center;color:var(--muted);font-size:.9rem;margin:.4rem 0}
+.nguon{font-size:.85rem;color:var(--muted);margin:.3rem 0 0}
+/* tiến độ */
+.tien-do{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem;margin-bottom:.7rem}
+.tien-do .thanh{height:10px;background:#e6eaf2;border-radius:6px;overflow:hidden;margin:.4rem 0}
+.tien-do .thanh i{display:block;height:100%;background:var(--brand);width:0}
+.tien-do small{color:var(--muted)}
+.nhan{display:inline-block;border-radius:999px;padding:.1rem .6rem;font-size:.8rem;font-weight:600;vertical-align:middle;background:var(--purple-soft);color:var(--purple)}
+/* dạng */
+.dang-tieu{background:var(--brand-soft);border-radius:12px;padding:.6rem .8rem;margin-bottom:.7rem}
+.dang-tieu h2{margin:0;font-size:1rem}
+.dang-tieu .vi{color:var(--muted);font-size:.9rem}
+/* câu hỏi */
+.cau{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem}
+.de{font-size:1.12rem;font-weight:600;margin:.2rem 0 .8rem;line-height:1.6}
+.de sup{font-size:.72em}
+.chu-hinh{font-weight:400;color:var(--muted);font-size:.9rem}
+.ov{text-decoration:overline}
+figure.hinh{margin:.4rem 0 .8rem;text-align:center}
+figure.hinh svg{max-width:100%;height:auto;max-height:340px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.lua{display:grid;gap:.5rem}
+.lua button{text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);font-weight:500;font-size:1.05rem}
+.lua button.chon{border-color:var(--brand);background:var(--brand-soft)}
+.lua button.dung{border-color:var(--green);background:var(--green-soft)}
+.lua button.sai{border-color:var(--red);background:var(--red-soft)}
+.lua button b{display:inline-block;width:1.6rem;color:var(--brand)}
+.ds-hang{display:flex;gap:.5rem;align-items:flex-start;padding:.5rem .4rem;border-bottom:1px solid var(--line)}
+.ds-hang:last-child{border-bottom:0}
+.ds-hang .y{flex:1 1 auto;font-size:1.02rem}
+.ds-hang .nut{display:flex;gap:.3rem;flex:0 0 auto}
+.ds-hang .nut button{padding:.45rem .6rem;font-size:.9rem;background:#fff;color:var(--ink);border:2px solid var(--line)}
+.ds-hang .nut button.chon{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+.ds-hang.dung{background:var(--green-soft)}.ds-hang.dung .nut button.chon{border-color:var(--green);color:var(--green);background:#fff}
+.ds-hang.sai{background:var(--red-soft)}
+.o-hang{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.45rem 0}
+.o-hang label{font-weight:600;min-width:2.2rem}
+.o-hang .dv{color:var(--muted)}
+input.o{font:inherit;font-size:1.1rem;padding:.55rem .7rem;border:2px solid var(--line);border-radius:10px;width:11rem;max-width:100%}
+input.o:focus{outline:none;border-color:var(--brand)}
+input.o.dung{border-color:var(--green);background:var(--green-soft)}
+input.o.sai{border-color:var(--red);background:var(--red-soft)}
+.phan-hoi{border-radius:12px;padding:.8rem .9rem;margin-top:.8rem;display:none}
+.phan-hoi.dung{display:block;background:var(--green-soft);border:1px solid var(--green)}
+.phan-hoi.sai{display:block;background:var(--red-soft);border:1px solid var(--red)}
+.phan-hoi.nhe{display:block;background:var(--brand-soft);border:1px solid var(--brand)}
+.phan-hoi h4{margin:0 0 .3rem;font-size:1rem}
+.phan-hoi .goi{margin-top:.5rem;padding-top:.5rem;border-top:1px dashed rgba(0,0,0,.15);font-size:.95rem}
+.phan-hoi details.the{margin:.4rem 0 0;padding:.6rem .7rem;font-size:.9rem}
+.phan-hoi details.the summary{cursor:pointer;font-weight:600;color:var(--brand)}
+.phan-hoi .the h3{font-size:.95rem}
+.loi-giai{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin-top:.5rem;line-height:1.7}
+.loi-giai sup{font-size:.72em}
+.so-lan{font-size:.85rem;color:var(--muted);margin-top:.4rem}
+.tieu-chi label{display:flex;gap:.5rem;align-items:flex-start;padding:.35rem 0;cursor:pointer}
+.tieu-chi input{margin-top:.3rem;width:1.1rem;height:1.1rem}
+/* nhật kí */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:10;align-items:flex-end;justify-content:center}
+.modal.hien{display:flex}
+.modal .hop{background:#fff;width:100%;max-width:760px;max-height:88vh;overflow:auto;border-radius:16px 16px 0 0;padding:1rem}
+.modal .hop h2{margin:.2rem 0 .6rem;font-size:1.1rem}
+.nk-dong{padding:.3rem 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.nk-dong.ok1{color:var(--green)}.nk-dong.okn{color:#b45309}.nk-dong.chua{color:var(--muted)}.nk-dong.dc{color:var(--purple)}
+.tong{background:var(--brand-soft);border-radius:12px;padding:.7rem .9rem;margin:.5rem 0}
+.tong ul{margin:.3rem 0;padding-left:1.2rem}
+.muc-luc button{display:block;width:100%;text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);font-weight:500;margin:.3rem 0;font-size:.95rem}
+.muc-luc button.xong{border-color:var(--green)}
+.muc-luc button.dang{border-color:var(--brand);background:var(--brand-soft)}
+.muc-luc small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:1.2rem .8rem 2rem}
+.ket{text-align:center}
+.ket .so{font-size:2.4rem;font-weight:700;color:var(--brand)}
+@media(min-width:600px){html{font-size:18px}.modal{align-items:center}.modal .hop{border-radius:16px}}
+.vong-lai{background:#fff7ed;border:1px solid #fdba74;color:#9a3412;border-radius:10px;padding:.5rem .8rem;margin:0 0 .7rem;font-size:.92rem}.ket-lai{background:var(--brand-soft);border-radius:12px;padding:.6rem .9rem;margin:.6rem 0;font-size:.95rem;text-align:left}.nk-dong .lich-su{color:var(--muted);font-size:.85rem}button.nut-lai-sai{background:#d97706}button.nut-lai-sai:disabled{background:#c9c2b8}button.nut-chua-lam{background:#0f766e}button.nut-chua-lam:disabled{background:#c9c2b8}.vong-lai.chua{background:#ecfdf5;border-color:#6ee7b7;color:#065f46}
+.truong{font-weight:600;color:var(--muted);font-size:.8rem;white-space:nowrap}
+.ps{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15}.ps span:first-child{border-bottom:2px solid currentColor;padding:0 .25rem}
+.mau{font-size:1.08rem;line-height:2.9;margin:.2rem 0 .4rem}
+.mau input.o{line-height:1.4;width:5.2rem;padding:.35rem .4rem;text-align:center;margin:0 .1rem}
+.mau input.o.o-dau{width:2.6rem;height:2.6rem;border-radius:50%;padding:0;font-weight:700;font-size:1.3rem;cursor:pointer;background:var(--brand-soft);caret-color:transparent}
+.mau input.o.o-dau.dung{background:var(--green-soft)}.mau input.o.o-dau.sai{background:var(--red-soft)}
+button.doi-dau{background:#fff;color:var(--brand);border:2px solid var(--line);padding:.45rem .8rem;font-size:.92rem;margin:.2rem 0}
+.xep-ra{min-height:3.2rem;border:2px dashed var(--brand);border-radius:10px;padding:.5rem;margin:.4rem 0 .7rem;background:#fbfcff;display:grid;gap:.4rem}
+.xep-ra:empty::before{content:"Bấm từng bước bên dưới theo thứ tự đúng…";color:var(--muted);font-size:.9rem}
+.xep-vao{display:grid;gap:.4rem}
+.buoc{text-align:left;background:#fff;color:var(--ink);border:2px solid var(--line);font-weight:500;font-size:1.02rem;padding:.6rem .8rem}
+.xep-ra .buoc{border-color:var(--brand);background:var(--brand-soft)}.xep-ra .buoc.dung{border-color:var(--green);background:var(--green-soft);color:var(--ink)}
+.xep-vao .buoc.da{opacity:.25}
+.buoc b{color:var(--brand);margin-right:.5rem}
+@media(max-width:520px){.truong{display:none}.the th,.the td{padding:.3rem .3rem}}
+.da-xong{display:none}
+</style>
+<!-- bieu-tuong:dau (do bieu-tuong/gan_bieu_tuong.py chèn, đừng sửa tay) -->
+<link rel="icon" type="image/png" sizes="32x32" href="../../bieu-tuong/favicon-32.png" data-may="../../../bieu-tuong/favicon-32.png">
+<link rel="apple-touch-icon" href="../../bieu-tuong/apple-touch-icon.png" data-may="../../../bieu-tuong/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='n' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232f5fb3'/%3E%3Cstop offset='1' stop-color='%234b7bd1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url%28%23n%29'/%3E%3Cpath d='M11 49Q22 44 32 51Q42 44 53 49' fill='none' stroke='%23ffc83d' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M13 17Q23 13 31 19V47Q23 41 13 45Z' fill='%23fff'/%3E%3Cpath d='M51 17Q41 13 33 19V47Q41 41 51 45Z' fill='%23fff'/%3E%3Cpath d='M39 16V31l3.5-3 3.5 3V17.5' fill='%23ffc83d'/%3E%3C/svg%3E">
+<script>(function(){if(location.protocol!=='file:')return;document.querySelectorAll('link[data-may]').forEach(function(l){l.href=l.dataset.may})})();</script>
+<!-- bieu-tuong:cuoi -->
+</head>
+<body>
+<!-- dh-lt:dau (do deploy/dong_bo_bai_giang.py chèn, đừng sửa tay) -->
+<style id="dh-lt-css">.dh-lt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 12px;background:#1f2f57;color:#fff;font:600 13px/1.4 "Segoe UI","Noto Sans",system-ui,Arial,sans-serif}.dh-lt a{color:#fff;text-decoration:none;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);padding:3px 11px;border-radius:999px}.dh-lt a:hover,.dh-lt a:focus-visible{background:rgba(255,255,255,.32)}.dh-lt span{opacity:.7}@media print{.dh-lt{display:none !important}}</style>
+<nav class="dh-lt" id="dh-lt" aria-label="Điều hướng"><a href="../../index.html" data-may="../../b%C3%A0i%20gi%E1%BA%A3ng/index.html">🏠 Trang chính</a><span aria-hidden="true">›</span><a href="../index.html">🏋️ Luyện tập online</a></nav>
+<script>(function(n){if(location.protocol!=='file:')return;n.querySelectorAll('a[data-may]').forEach(function(a){a.href=a.dataset.may})})(document.getElementById('dh-lt'));</script>
+<!-- dh-lt:cuoi -->
+<header class="top">
+ <h1>Toán 6 · Ôn cuối học kì I · Luyện tập <small class="truong">THCS Đông Hải</small></h1>
+ <button class="xam" id="nutMucLuc" type="button">Các phần</button>
+ <button class="xam" id="nutNhatKi" type="button">Nhật kí</button>
+</header>
+<main>
+ <!-- Màn 1: kiến thức -->
+ <div class="man hien" id="manKT">
+  <div class="the" style="border-left:5px solid var(--brand)">
+   <h3>Trước khi luyện: ôn lại kiến thức trọng tâm học kì I</h3>
+   <p style="margin:.2rem 0">Bài luyện theo <strong>đề cương ôn tập kiểm tra cuối học kì I môn Toán 6 của Trường THCS Đông Hải</strong>, có <strong>80 câu</strong>: 22 câu trắc nghiệm, 4 câu đúng – sai, 8 câu trả lời ngắn, 32 câu tự luận (tính hợp lí, bỏ dấu ngoặc, tìm x, bài toán thực tế) và 14 câu luyện thêm các dạng hay nhầm.</p>
+   <p style="margin:.4rem 0 0">Em đọc <strong>hết</strong> các thẻ kiến thức bên dưới, cuộn xuống cuối thì nút <em>Bắt đầu luyện</em> mới sáng lên. Máy chấm ngay từng câu; sai thì làm lại cho tới khi đúng, càng sai nhiều gợi ý càng cụ thể. Không cần làm hết trong một lần: tiến độ được lưu lại. Xong rồi em có thể <em>làm lại riêng các câu đã sai</em> hoặc <em>làm tiếp các câu chưa làm</em>.</p>
+   <p class="nguon">Câu I.1 – I.22, II, III và các bài B1 – B6 giữ đúng thứ tự của đề cương để em tiện đối chiếu bản giấy. Kiến thức tóm tắt theo SGK Toán 6, bộ <em>Kết nối tri thức với cuộc sống</em>, tập một (Chương I – V).</p>
+   <p id="ktTiepTuc" style="display:none;margin:.4rem 0 0;color:var(--green);font-weight:600"></p>
+  </div>
+  <section class="the" id="kt-luythua"><h3>Luỹ thừa với số mũ tự nhiên (Bài 6)</h3>
+<p>SGK: <strong>Luỹ thừa bậc <i>n</i></strong> của số tự nhiên <i>a</i> là tích của <i>n</i> thừa số bằng nhau, mỗi thừa số bằng <i>a</i>: <i>a</i><sup><i>n</i></sup> = <i>a</i> · <i>a</i> · … · <i>a</i> (<i>n</i> thừa số). <i>a</i> là <strong>cơ số</strong>, <i>n</i> là <strong>số mũ</strong>. Quy ước <i>a</i><sup>1</sup> = <i>a</i>; <i>a</i><sup>0</sup> = 1 (<i>a</i> ≠ 0).</p>
+<ul>
+<li><strong>Nhân hai luỹ thừa cùng cơ số:</strong> giữ nguyên cơ số, cộng các số mũ: <i>a</i><sup><i>m</i></sup> · <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i>+<i>n</i></sup>.</li>
+<li><strong>Chia hai luỹ thừa cùng cơ số</strong> (khác 0): giữ nguyên cơ số, lấy số mũ của số bị chia trừ số mũ của số chia: <i>a</i><sup><i>m</i></sup> : <i>a</i><sup><i>n</i></sup> = <i>a</i><sup><i>m</i>−<i>n</i></sup> (<i>a</i> ≠ 0, <i>m</i> ≥ <i>n</i>).</li>
+</ul>
+<p class="luu-y">Lỗi hay gặp: 2<sup>3</sup> = 6 (sai, đúng là 2 · 2 · 2 = 8); 2<sup>3</sup> · 2<sup>4</sup> = 4<sup>7</sup> (sai, cơ số giữ nguyên: 2<sup>7</sup>). Nhớ các luỹ thừa quen thuộc: 2<sup>3</sup> = 8, 2<sup>5</sup> = 32, 2<sup>8</sup> = 256, 3<sup>3</sup> = 27, 3<sup>4</sup> = 81, 5<sup>2</sup> = 25, 1<sup><i>n</i></sup> = 1.</p></section>
+<section class="the" id="kt-thutu"><h3>Thứ tự thực hiện các phép tính (Bài 7)</h3>
+<p>SGK:</p>
+<ul>
+<li>Với biểu thức <strong>không có dấu ngoặc</strong>: <strong>Luỹ thừa → Nhân và chia → Cộng và trừ</strong> (nhân chia, cộng trừ cùng cấp thì làm từ trái sang phải).</li>
+<li>Với biểu thức <strong>có dấu ngoặc</strong>: trong ngoặc trước, ngoài ngoặc sau: <strong>( ) → [ ] → { }</strong>.</li>
+</ul>
+<p class="luu-y">Mẹo: mỗi dòng chỉ làm <em>một</em> việc, chép lại phần còn lại y nguyên. Ví dụ 27 − 2<sup>8</sup> : 2<sup>5</sup> → tính luỹ thừa (hoặc dùng 2<sup>8</sup> : 2<sup>5</sup> = 2<sup>3</sup>) trước, rồi chia, rồi trừ.</p></section>
+<section class="the" id="kt-chiahet"><h3>Quan hệ chia hết, ước và bội, tính chất chia hết của tổng (Bài 8)</h3>
+<p>SGK: cho hai số tự nhiên <i>a</i> và <i>b</i> (<i>b</i> ≠ 0). Nếu có số tự nhiên <i>k</i> sao cho <i>a</i> = <i>kb</i> thì <i>a</i> <strong>chia hết cho</strong> <i>b</i>, kí hiệu <i>a</i> ⋮ <i>b</i>. Khi đó <i>b</i> là <strong>ước</strong> của <i>a</i> và <i>a</i> là <strong>bội</strong> của <i>b</i>. Ư(<i>a</i>) là tập các ước của <i>a</i>, B(<i>b</i>) là tập các bội của <i>b</i>.</p>
+<ul>
+<li>Tìm ước của <i>a</i>: lần lượt chia <i>a</i> cho các số từ 1 đến <i>a</i>. Tìm bội của <i>b</i>: nhân <i>b</i> lần lượt với 0; 1; 2; 3; …</li>
+</ul>
+<p><strong>Tính chất 1.</strong> Nếu tất cả các số hạng của một tổng đều chia hết cho cùng một số thì tổng chia hết cho số đó: <i>a</i> ⋮ <i>m</i> và <i>b</i> ⋮ <i>m</i> thì (<i>a</i> + <i>b</i>) ⋮ <i>m</i>. Cũng đúng với hiệu.</p>
+<p><strong>Tính chất 2.</strong> Nếu có một số hạng của tổng không chia hết cho một số, các số hạng còn lại đều chia hết cho số đó thì tổng không chia hết cho số đã cho: <i>a</i> ⋮ <i>m</i> và <i>b</i> ⋮̸ <i>m</i> thì (<i>a</i> + <i>b</i>) ⋮̸ <i>m</i>. Cũng đúng với hiệu.</p></section>
+<section class="the" id="kt-dauhieu"><h3>Dấu hiệu chia hết cho 2; 5; 9; 3 (Bài 9)</h3>
+<table><tr><th>Chia hết cho</th><th>Dấu hiệu (SGK)</th></tr>
+<tr><td><b>2</b></td><td>Chữ số tận cùng là 0, 2, 4, 6, 8 (và chỉ những số đó)</td></tr>
+<tr><td><b>5</b></td><td>Chữ số tận cùng là 0 hoặc 5</td></tr>
+<tr><td><b>9</b></td><td>Tổng các chữ số chia hết cho 9</td></tr>
+<tr><td><b>3</b></td><td>Tổng các chữ số chia hết cho 3</td></tr></table>
+<ul>
+<li>Chia hết cho <b>cả 2 và 5</b> khi chữ số tận cùng là <b>0</b>.</li>
+<li>Chia hết cho 9 thì chia hết cho 3; nhưng chia hết cho 3 <em>chưa chắc</em> chia hết cho 9 (ví dụ 2 010).</li>
+<li>Bài "tìm chữ số <i>x</i>": xét <em>chữ số tận cùng</em> cho 2 và 5, xét <em>tổng các chữ số</em> cho 3 và 9; nhớ <i>x</i> chỉ là một chữ số từ 0 đến 9.</li>
+</ul>
+<p class="luu-y"><em>Em có biết?</em> (SGK Bài 9): <strong>một số tự nhiên luôn viết được thành tổng các chữ số của nó cộng với một số chia hết cho 9</strong>. Vì vậy số dư khi chia một số cho 9 (hoặc cho 3) bằng số dư khi chia <em>tổng các chữ số</em> của nó cho 9 (cho 3).</p></section>
+<section class="the" id="kt-nguyento"><h3>Số nguyên tố, hợp số, phân tích ra thừa số nguyên tố (Bài 10)</h3>
+<p>SGK: <strong>Số nguyên tố</strong> là số tự nhiên lớn hơn 1, chỉ có hai ước là 1 và chính nó. <strong>Hợp số</strong> là số tự nhiên lớn hơn 1, có nhiều hơn hai ước. <b>Số 0 và số 1 không là số nguyên tố và không là hợp số.</b></p>
+<p>Các số nguyên tố nhỏ hơn 50: 2; 3; 5; 7; 11; 13; 17; 19; 23; 29; 31; 37; 41; 43; 47. Để khẳng định một số là hợp số, ta thường dùng các dấu hiệu chia hết để tìm ra một ước khác 1 và chính nó.</p>
+<p><strong>Phân tích một số ra thừa số nguyên tố</strong>: viết số đó dưới dạng tích các thừa số nguyên tố (sơ đồ cây hoặc chia theo cột dọc). Trong kết quả, viết các thừa số theo thứ tự từ bé đến lớn và viết tích các thừa số giống nhau dưới dạng luỹ thừa. Ví dụ 24 = 2 · 2 · 2 · 3 = 2<sup>3</sup> · 3.</p>
+<p class="luu-y">Kết quả phân tích chỉ được chứa số nguyên tố: 40 = 4 · 10 hay 40 = 8 · 5 <em>chưa phải</em> là phân tích ra thừa số nguyên tố.</p></section>
+<section class="the" id="kt-ucbc"><h3>Ước chung lớn nhất và bội chung nhỏ nhất (Bài 11, 12)</h3>
+<p><strong>Ước chung</strong> của hai hay nhiều số là ước của tất cả các số đó. <strong>Ước chung lớn nhất</strong> (ƯCLN) là số lớn nhất trong tập hợp các ước chung.<br><strong>Bội chung</strong> của hai hay nhiều số là bội của tất cả các số đó. <strong>Bội chung nhỏ nhất</strong> (BCNN) là số nhỏ nhất <em>khác 0</em> trong tập hợp các bội chung.</p>
+<table><tr><th>Các bước</th><th>ƯCLN</th><th>BCNN</th></tr>
+<tr><td>1. Phân tích mỗi số ra thừa số nguyên tố</td><td>giống nhau</td><td>giống nhau</td></tr>
+<tr><td>2. Chọn thừa số nguyên tố</td><td><b>chung</b></td><td><b>chung và riêng</b></td></tr>
+<tr><td>3. Lập tích, mỗi thừa số lấy với số mũ</td><td><b>nhỏ nhất</b></td><td><b>lớn nhất</b></td></tr></table>
+<p>Ví dụ 12 = 2<sup>2</sup> · 3 và 18 = 2 · 3<sup>2</sup>: ƯCLN(12, 18) = 2 · 3 = 6; BCNN(12, 18) = 2<sup>2</sup> · 3<sup>2</sup> = 36. Các bội chung của 12 và 18 là bội của 36: 0; 36; 72; 108; …</p>
+<p class="luu-y">Đọc đề: "chia đều thành <em>nhiều nhất</em> các phần" thường dùng <b>ƯCLN</b>; "xếp hàng (xếp xe) 36, 40 hay 45 đều <em>vừa đủ</em>", "cùng gặp lại <em>sớm nhất</em>" thường dùng <b>BCNN, bội chung</b>.</p></section>
+<section class="the" id="kt-songuyen"><h3>Số nguyên: số đối và thứ tự (Bài 13)</h3>
+<p>Tập hợp ℤ gồm các số nguyên âm, số 0 và các số nguyên dương gọi là tập hợp <strong>số nguyên</strong>: ℤ = {…; −3; −2; −1; 0; 1; 2; 3; …}.</p>
+<ul>
+<li><strong>Số đối:</strong> hai số đối nhau nằm về hai phía của điểm 0 và cách đều điểm 0 trên trục số. Muốn tìm số đối, ta đổi dấu của số đó. Số đối của 4 là −4; số đối của −4 là 4; số đối của 0 là 0.</li>
+<li><strong>So sánh:</strong> mọi số nguyên âm đều nhỏ hơn 0, do đó nhỏ hơn mọi số nguyên dương. Với hai số nguyên dương <i>a</i>, <i>b</i>: nếu <i>a</i> &gt; <i>b</i> thì −<i>a</i> &lt; −<i>b</i>. Ví dụ 9 &gt; 4 nên −9 &lt; −4.</li>
+</ul>
+<p class="luu-y">Với số âm, "trông to hơn" lại là nhỏ hơn: −100 &lt; −1, giống như −100°C lạnh hơn −1°C.</p></section>
+<section class="the" id="kt-congtru"><h3>Cộng, trừ số nguyên (Bài 14)</h3>
+<ul>
+<li><strong>Cộng hai số nguyên âm:</strong> cộng phần số tự nhiên của chúng với nhau rồi đặt dấu "−" trước kết quả. Ví dụ (−3) + (−5) = −8.</li>
+<li><strong>Cộng hai số nguyên khác dấu:</strong> hai số đối nhau có tổng bằng 0. Nếu không đối nhau, ta tìm hiệu hai phần số tự nhiên (số lớn trừ số nhỏ) rồi đặt trước hiệu dấu của số có phần số tự nhiên lớn hơn. Ví dụ (−9) + 4 = −5; 9 + (−4) = 5.</li>
+<li><strong>Trừ hai số nguyên:</strong> muốn trừ <i>a</i> cho <i>b</i>, ta cộng <i>a</i> với số đối của <i>b</i>: <i>a</i> − <i>b</i> = <i>a</i> + (−<i>b</i>). Ví dụ 3 − (−5) = 3 + 5 = 8.</li>
+<li><strong>Tính chất:</strong> giao hoán, kết hợp. Muốn tính hợp lí, hãy nhóm các <em>số đối nhau</em> hoặc các số có tổng <em>tròn chục, tròn trăm</em>.</li>
+</ul>
+<p class="luu-y">Mẹo nhớ: số âm là "nợ". Nợ 12 mà có 7 thì vẫn còn nợ 5: (−12) + 7 = −5.</p></section>
+<section class="the" id="kt-ngoac"><h3>Quy tắc dấu ngoặc (Bài 15)</h3>
+<ul>
+<li>Khi bỏ dấu ngoặc có dấu "<b>+</b>" đằng trước, ta <em>giữ nguyên dấu của các số hạng</em> trong ngoặc.</li>
+<li>Khi bỏ dấu ngoặc có dấu "<b>−</b>" đằng trước, ta phải <em>đổi dấu tất cả các số hạng</em> trong dấu ngoặc: dấu "+" đổi thành "−" và dấu "−" đổi thành "+".</li>
+</ul>
+<p>Ví dụ: 5 + (3 − 7) = 5 + 3 − 7; &nbsp; 5 − (3 − 7) = 5 − 3 <b>+</b> 7.</p>
+<p class="luu-y">Lỗi hay gặp nhất: chỉ đổi dấu số hạng <em>đầu tiên</em>. Hãy đếm trong ngoặc có mấy số hạng thì phải đổi dấu đủ ngần ấy số hạng. Có ngoặc vuông thì làm ngoặc tròn trước.</p></section>
+<section class="the" id="kt-nhanchia"><h3>Nhân, chia số nguyên (Bài 16, 17)</h3>
+<table><tr><th>Hai số</th><th>Tích, thương</th><th>Ví dụ</th></tr>
+<tr><td>Khác dấu</td><td>số nguyên <b>âm</b></td><td>4 · (−5) = −20; &nbsp; (−20) : 5 = −4</td></tr>
+<tr><td>Cùng dấu</td><td>số nguyên <b>dương</b></td><td>(−4) · (−5) = 20; &nbsp; (−20) : (−5) = 4</td></tr></table>
+<p>Nhân (hoặc chia) phần số tự nhiên của hai số rồi đặt dấu theo bảng. Một số nhân với 0 luôn bằng 0.</p>
+<p><strong>Tính chất phân phối:</strong> <i>a</i>(<i>b</i> + <i>c</i>) = <i>ab</i> + <i>ac</i>; <i>a</i>(<i>b</i> − <i>c</i>) = <i>ab</i> − <i>ac</i>. Dùng theo chiều ngược lại để tính hợp lí:<br>17 · (−6) + 17 · (−4) = 17 · [(−6) + (−4)] = 17 · (−10) = −170.</p>
+<p class="luu-y">Số hạng đứng một mình cũng có thừa số chung: 17 · 9 + 17 = 17 · 9 + 17 · <b>1</b> = 17 · (9 + 1). Đừng bỏ mất số 1.</p></section>
+<section class="the" id="kt-timx"><h3>Tìm số nguyên x (Bài 14, 16, 17)</h3>
+<p>Tìm <i>x</i> là tìm thành phần chưa biết của phép tính:</p>
+<table><tr><th>Thành phần chưa biết</th><th>Quy tắc</th></tr>
+<tr><td>Số hạng</td><td>= tổng − số hạng đã biết</td></tr>
+<tr><td>Số bị trừ</td><td>= hiệu + số trừ</td></tr>
+<tr><td>Số trừ</td><td>= số bị trừ − hiệu</td></tr>
+<tr><td>Thừa số</td><td>= tích : thừa số đã biết</td></tr></table>
+<p>Ví dụ: 4x + 9 = 1. &nbsp;4x = 1 − 9 = −8. &nbsp;x = −8 : 4 = −2.</p>
+<ul><li>Khi <i>x</i> nằm trong ngoặc, coi cả ngoặc là một số chưa biết, tìm từ ngoài vào trong.</li>
+<li>Một tích bằng 0 thì có ít nhất một thừa số bằng 0 (vì hai số nguyên khác 0 nhân với nhau luôn được số khác 0). Ví dụ (x − 5) · x = 0 thì x = 5 hoặc x = 0.</li></ul>
+<p class="luu-y">Tìm xong nhớ <b>thử lại</b>: thay số vừa tìm vào đề bài, hai vế bằng nhau là đúng.</p></section>
+<section class="the" id="kt-hinhdeu"><h3>Tam giác đều, hình vuông, lục giác đều (Bài 18)</h3>
+<table><tr><th>Hình</th><th>Cạnh</th><th>Góc</th><th>Đường chéo</th></tr>
+<tr><td><b>Tam giác đều</b></td><td>Ba cạnh bằng nhau</td><td>Ba góc bằng nhau và bằng 60°</td><td>không có</td></tr>
+<tr><td><b>Hình vuông</b></td><td>Bốn cạnh bằng nhau</td><td>Bốn góc bằng nhau và bằng 90°</td><td>Hai đường chéo bằng nhau</td></tr>
+<tr><td><b>Lục giác đều</b></td><td>Sáu cạnh bằng nhau</td><td>Sáu góc bằng nhau, mỗi góc bằng 120°</td><td>Ba đường chéo chính bằng nhau</td></tr></table></section>
+<section class="the" id="kt-tugiac"><h3>Hình chữ nhật, hình thoi, hình bình hành, hình thang cân (Bài 19)</h3>
+<table><tr><th>Hình</th><th>Nhận xét (SGK)</th></tr>
+<tr><td><b>Hình chữ nhật</b></td><td>Bốn góc bằng nhau và bằng 90°; các cạnh đối bằng nhau; hai đường chéo bằng nhau.</td></tr>
+<tr><td><b>Hình thoi</b></td><td>Bốn cạnh bằng nhau; hai đường chéo vuông góc với nhau; các cạnh đối song song; các góc đối bằng nhau.</td></tr>
+<tr><td><b>Hình bình hành</b></td><td>Các cạnh đối bằng nhau; hai đường chéo cắt nhau tại trung điểm của mỗi đường; các cạnh đối song song; các góc đối bằng nhau.</td></tr>
+<tr><td><b>Hình thang cân</b></td><td>Hai cạnh bên bằng nhau; hai đường chéo bằng nhau; hai cạnh đáy song song; hai góc kề một đáy bằng nhau.</td></tr></table>
+<p class="luu-y">Nhận dạng nhanh: hai đáy song song, hai cạnh bên xiên đều nhau → hình thang cân; bốn góc vuông → hình chữ nhật (nếu thêm bốn cạnh bằng nhau → hình vuông); cạnh đối song song, góc "nghiêng" → hình bình hành (nếu thêm bốn cạnh bằng nhau → hình thoi).</p></section>
+<section class="the" id="kt-chuvi"><h3>Chu vi và diện tích (Bài 20)</h3>
+<table><tr><th>Hình</th><th>Chu vi C</th><th>Diện tích S</th></tr>
+<tr><td>Hình vuông cạnh <i>a</i></td><td>C = 4<i>a</i></td><td>S = <i>a</i><sup>2</sup></td></tr>
+<tr><td>Hình chữ nhật hai cạnh <i>a</i>, <i>b</i></td><td>C = 2(<i>a</i> + <i>b</i>)</td><td>S = <i>ab</i></td></tr>
+<tr><td>Hình thang hai đáy <i>a</i>, <i>b</i>; hai cạnh bên <i>c</i>, <i>d</i>; chiều cao <i>h</i></td><td>C = <i>a</i> + <i>b</i> + <i>c</i> + <i>d</i></td><td>S = (<i>a</i> + <i>b</i>) · <i>h</i> : 2</td></tr>
+<tr><td>Hình bình hành hai cạnh <i>a</i>, <i>b</i>; chiều cao <i>h</i> ứng với cạnh <i>a</i></td><td>C = 2(<i>a</i> + <i>b</i>)</td><td>S = <i>ah</i></td></tr>
+<tr><td>Hình thoi cạnh <i>m</i>, hai đường chéo <i>a</i>, <i>b</i></td><td>C = 4<i>m</i></td><td>S = <i>ab</i> : 2</td></tr></table>
+<p class="luu-y">Chu vi = độ dài đi một vòng quanh hình, đơn vị <b>m, cm</b>; diện tích = phần mặt phẳng hình phủ kín, đơn vị <b>m², cm²</b>. Đổi đơn vị trước khi tính (1 m = 10 dm; 1 m² = 100 dm²). Bài thực tế: tính diện tích (hoặc chu vi) rồi mới nhân với đơn giá.</p></section>
+<section class="the" id="kt-doixung"><h3>Trục đối xứng, tâm đối xứng (Bài 21, 22)</h3>
+<ul>
+<li><strong>Hình có trục đối xứng:</strong> có một đường thẳng <i>d</i> chia hình thành hai phần mà nếu "gấp" hình theo đường thẳng <i>d</i> thì hai phần đó chồng khít lên nhau.</li>
+<li><strong>Hình có tâm đối xứng:</strong> có một điểm O mà khi quay hình nửa vòng quanh O thì hình trùng với chính nó.</li>
+</ul>
+<table><tr><th>Hình</th><th>Số trục đối xứng</th><th>Tâm đối xứng</th></tr>
+<tr><td>Tam giác đều</td><td>3</td><td>không có</td></tr>
+<tr><td>Hình vuông</td><td>4</td><td>giao điểm hai đường chéo</td></tr>
+<tr><td>Hình chữ nhật</td><td>2 (qua trung điểm hai cạnh đối diện)</td><td>giao điểm hai đường chéo</td></tr>
+<tr><td>Hình thoi</td><td>2 (hai đường chéo)</td><td>giao điểm hai đường chéo</td></tr>
+<tr><td>Hình bình hành</td><td>không có</td><td>giao điểm hai đường chéo</td></tr>
+<tr><td>Hình thang cân</td><td>1 (qua trung điểm hai đáy)</td><td>không có</td></tr>
+<tr><td>Lục giác đều</td><td>6</td><td>giao điểm các đường chéo chính</td></tr>
+<tr><td>Hình tròn</td><td>vô số (mọi đường thẳng qua tâm)</td><td>tâm hình tròn</td></tr></table>
+<p class="luu-y">Bảng trên nói về hình "nói chung": hình chữ nhật không phải hình vuông, hình bình hành không phải hình chữ nhật hay hình thoi, hình thang cân có hai đáy không bằng nhau.</p></section>
+  <div id="kt-end" style="height:1px"></div>
+  <p class="goi-cuon" id="goiCuon">Cuộn xuống hết để mở khoá nút bắt đầu ↓</p>
+  <button id="nutBatDau" type="button" disabled>Bắt đầu luyện →</button>
+ </div>
+
+ <!-- Màn 2: luyện tập -->
+ <div class="man" id="manLT">
+  <div class="tien-do">
+   <div><strong id="tdCau"></strong> <span id="tdMuc" class="nhan"></span></div>
+   <div class="thanh"><i id="tdThanh"></i></div>
+   <small id="tdDang"></small>
+  </div>
+  <div class="dang-tieu" id="dangTieu"></div>
+  <div class="cau" id="cau"></div>
+ </div>
+
+ <!-- Màn 3: tổng kết -->
+ <div class="man" id="manKet">
+  <div class="the ket">
+   <h3>Em đã hoàn thành toàn bộ bài luyện tập!</h3>
+   <div class="so" id="ketSo"></div>
+   <div id="ketTom"></div>
+   <div id="ketLai"></div>
+   <div class="hang"><button id="nutXemNK2" type="button">Xem nhật kí &amp; tổng kết</button><button class="nut-chua-lam" id="nutChuaLam2" type="button">📝 Làm các câu chưa làm</button><button class="nut-lai-sai" id="nutLaiSai2" type="button">🔁 Làm lại các câu sai</button><button class="do" id="nutLamLai2" type="button">Làm lại từ đầu</button></div>
+  </div>
+ </div>
+</main>
+
+<div class="modal" id="modalNK"><div class="hop">
+ <h2>Nhật kí học tập</h2>
+ <div id="nkTong"></div>
+ <div id="nkDanhSach"></div>
+ <div class="hang"><button class="xam" id="nutDongNK" type="button">Đóng</button><button class="nut-chua-lam" id="nutChuaLam" type="button">📝 Làm các câu chưa làm</button><button class="nut-lai-sai" id="nutLaiSai" type="button">🔁 Làm lại các câu sai</button><button class="do" id="nutLamLai" type="button">Làm lại từ đầu</button></div>
+</div></div>
+
+<div class="modal" id="modalML"><div class="hop">
+ <h2>Các phần của bài luyện</h2>
+ <p style="color:var(--muted);font-size:.9rem;margin:.2rem 0 .5rem">Bấm vào một phần để nhảy tới câu chưa làm đầu tiên của phần đó. Tiến độ các câu đã làm vẫn được giữ.</p>
+ <div class="muc-luc" id="mlDanhSach"></div>
+ <div class="hang"><button class="xam" id="nutDongML" type="button">Đóng</button></div>
+</div></div>
+
+<footer>Luyện tập ôn cuối học kì I – Toán 6. Theo đề cương ôn tập của Trường THCS Đông Hải.<br>Chạy hoàn toàn trên máy của em; tiến độ lưu trong trình duyệt này.</footer>
+<script>
+const DATA = {"cau": [{"id": "I.1", "dang": "p1", "kieu": "mc", "de": "Kết quả của phép tính 2<sup>3<\/sup> : 2<sup>2<\/sup> bằng:", "options": ["2<sup>5<\/sup>", "2<sup>6<\/sup>", "4<sup>5<\/sup>", "2<sup>1<\/sup>"], "dapAn": "D", "kt": "luythua", "goi1": "Khi chia hai luỹ thừa cùng cơ số (khác 0), ta giữ nguyên cơ số và lấy số mũ của số bị chia trừ số mũ của số chia.", "goi2": "Cơ số là 2, giữ nguyên. Số mũ mới là 3 − 2 = ? Em có thể thử lại bằng cách tính 8 : 4.", "giai": "2<sup>3<\/sup> : 2<sup>2<\/sup> = 2<sup>3 − 2<\/sup> = 2<sup>1<\/sup> = 2. Thử lại: 8 : 4 = 2. Đáp án <b>D<\/b>.<br>2<sup>5<\/sup> là kết quả của phép <em>nhân<\/em> 2<sup>3<\/sup> · 2<sup>2<\/sup>; 2<sup>6<\/sup> là lỗi nhân hai số mũ; 4<sup>5<\/sup> là lỗi đổi cả cơ số.", "hinh": null}, {"id": "I.2", "dang": "p1", "kieu": "mc", "de": "Giá trị của biểu thức A = 50 − [30 − (5 − 2)<sup>2<\/sup>] là:", "options": ["31", "29", "45", "25"], "dapAn": "B", "kt": "thutu", "goi1": "Có dấu ngoặc thì làm theo thứ tự ( ) → [ ]; trong ngoặc vuông, luỹ thừa làm trước phép trừ.", "goi2": "(5 − 2)<sup>2<\/sup> = 3<sup>2<\/sup> = 9. Tiếp theo tính 30 − 9 trong ngoặc vuông, cuối cùng mới lấy 50 trừ đi.", "giai": "A = 50 − [30 − 3<sup>2<\/sup>] = 50 − [30 − 9] = 50 − 21 = 29. Đáp án <b>B<\/b>.<br>Nếu tính 3<sup>2<\/sup> = 6 (lấy 3 nhân 2) em sẽ ra 26, không có trong các phương án: nhớ 3<sup>2<\/sup> = 3 · 3 = 9.", "hinh": null}, {"id": "I.3", "dang": "p1", "kieu": "mc", "de": "Trong các số sau, số nào chia hết cho cả 2, 3, 5 và 9?", "options": ["120", "270", "405", "510"], "dapAn": "B", "kt": "dauhieu", "goi1": "Chia hết cho cả 2 và 5: chữ số tận cùng là 0. Chia hết cho 9: tổng các chữ số chia hết cho 9 (khi đó cũng chia hết cho 3).", "goi2": "Loại ngay số không tận cùng bằng 0. Với các số còn lại, cộng các chữ số và xem tổng nào chia hết cho 9.", "giai": "405 tận cùng là 5 nên không chia hết cho 2. Ba số còn lại tận cùng là 0, xét tổng các chữ số: 120 có tổng 3; 270 có tổng 9; 510 có tổng 6. Chỉ 270 có tổng chia hết cho 9. Đáp án <b>B<\/b>.", "hinh": null}, {"id": "I.4", "dang": "p1", "kieu": "mc", "de": "Trong các số dưới đây, số nào là số nguyên tố?", "options": ["15", "27", "19", "21"], "dapAn": "C", "kt": "nguyento", "goi1": "Số nguyên tố là số tự nhiên lớn hơn 1, chỉ có hai ước là 1 và chính nó.", "goi2": "Dùng dấu hiệu chia hết cho 3 và cho 5 để tìm ra một ước khác 1 và khác chính nó. Số nào không tìm được ước như vậy?", "giai": "15 = 3 · 5; 27 = 3 · 9; 21 = 3 · 7 đều có nhiều hơn hai ước nên là hợp số. 19 chỉ có hai ước là 1 và 19 nên là số nguyên tố. Đáp án <b>C<\/b>.", "hinh": null}, {"id": "I.5", "dang": "p1", "kieu": "mc", "de": "Tập hợp tất cả các ước của 12 là:", "options": ["{1; 2; 3; 4; 6}", "{2; 3; 4; 6; 12}", "{1; 12}", "{1; 2; 3; 4; 6; 12}"], "dapAn": "D", "kt": "chiahet", "goi1": "Muốn tìm các ước của a (a &gt; 1), ta lần lượt chia a cho các số tự nhiên từ 1 đến a.", "goi2": "Viết 12 thành tích hai số theo mọi cách: 1 · 12; 2 · 6; 3 · 4. Đừng quên hai ước ở \"hai đầu\": 1 và chính số đó.", "giai": "12 = 1 · 12 = 2 · 6 = 3 · 4 nên Ư(12) = {1; 2; 3; 4; 6; 12}. Đáp án <b>D<\/b>.<br>A thiếu 12; B thiếu 1; C thiếu nhiều ước (chỉ số nguyên tố mới có đúng hai ước).", "hinh": null}, {"id": "I.6", "dang": "p1", "kieu": "mc", "de": "Cho tổng S = 12 + 18 + x (với x là số tự nhiên và x &lt; 20). Để S <b>không<\/b> chia hết cho 6 thì số x có thể nhận giá trị nào sau đây?", "options": ["6", "0", "2", "12"], "dapAn": "C", "kt": "chiahet", "goi1": "Nếu có <em>một<\/em> số hạng không chia hết cho một số, các số hạng còn lại đều chia hết cho số đó thì tổng không chia hết cho số đó.", "goi2": "12 ⋮ 6 và 18 ⋮ 6. Vậy S không chia hết cho 6 khi x không chia hết cho 6. Trong bốn số đã cho, số nào không chia hết cho 6?", "giai": "12 ⋮ 6 và 18 ⋮ 6 nên S không chia hết cho 6 khi x không chia hết cho 6. Các số 6; 0; 12 đều chia hết cho 6, chỉ có 2 không chia hết cho 6. Thử lại: 12 + 18 + 2 = 32 không chia hết cho 6. Đáp án <b>C<\/b>.", "hinh": null}, {"id": "I.7", "dang": "p1", "kieu": "mc", "de": "Số đối của số −15 là:", "options": ["15", "−15", "0", "<span class=\"ps\"><span>1<\/span><span>15<\/span><\/span>"], "dapAn": "A", "kt": "songuyen", "goi1": "Hai số đối nhau nằm về hai phía của điểm 0 và cách đều điểm 0 trên trục số. Muốn tìm số đối của một số, ta đổi dấu của nó.", "goi2": "Từ điểm −15 đến điểm 0 cách 15 đơn vị. Ở phía bên kia điểm 0, cách 0 đúng 15 đơn vị là số nào?", "giai": "Số đối của −15 là 15, vì (−15) + 15 = 0. Đáp án <b>A<\/b>.", "hinh": null}, {"id": "I.8", "dang": "p1", "kieu": "mc", "de": "Sắp xếp các số nguyên −5; 3; 0; −8; 2 theo thứ tự tăng dần ta được:", "options": ["−5; −8; 0; 2; 3", "3; 2; 0; −5; −8", "−8; −5; 0; 2; 3", "−8; −5; 3; 2; 0"], "dapAn": "C", "kt": "songuyen", "goi1": "Mọi số nguyên âm đều nhỏ hơn 0, do đó nhỏ hơn mọi số nguyên dương. Với hai số nguyên âm: 8 &gt; 5 thì −8 &lt; −5.", "goi2": "Viết nhóm số âm trước, rồi số 0, rồi nhóm số dương. Trong hai số −5 và −8, số nào nằm bên trái hơn trên trục số?", "giai": "Số âm: −8 &lt; −5; rồi đến 0; rồi 2 &lt; 3. Thứ tự tăng dần: −8; −5; 0; 2; 3. Đáp án <b>C<\/b>.<br>B là thứ tự <em>giảm dần<\/em>.", "hinh": null}, {"id": "I.9", "dang": "p1", "kieu": "mc", "de": "Khẳng định nào sau đây là đúng?", "options": ["−5 &gt; 2", "0 &lt; −3", "−100 &gt; −1", "−15 &lt; −10"], "dapAn": "D", "kt": "songuyen", "goi1": "Số âm luôn nhỏ hơn 0 và nhỏ hơn số dương. Nếu a, b là hai số nguyên dương và a &gt; b thì −a &lt; −b.", "goi2": "Tưởng tượng nhiệt độ: −15°C hay −10°C lạnh hơn? −100°C hay −1°C lạnh hơn? Lạnh hơn là nhỏ hơn.", "giai": "15 &gt; 10 nên −15 &lt; −10: D đúng. A sai vì số âm nhỏ hơn số dương; B sai vì 0 lớn hơn mọi số âm; C sai vì 100 &gt; 1 nên −100 &lt; −1. Đáp án <b>D<\/b>.", "hinh": null}, {"id": "I.10", "dang": "p1", "kieu": "mc", "de": "Kết quả của phép tính (−12) + 7 bằng:", "options": ["−5", "5", "−19", "19"], "dapAn": "A", "kt": "congtru", "goi1": "Cộng hai số nguyên khác dấu (không đối nhau): tìm hiệu hai phần số tự nhiên (số lớn trừ số nhỏ) rồi đặt trước hiệu dấu của số có phần số tự nhiên lớn hơn.", "goi2": "Hiệu hai phần số tự nhiên là 12 − 7. So 12 và 7: phần lớn hơn mang dấu gì?", "giai": "12 − 7 = 5, phần 12 lớn hơn và mang dấu \"−\" nên (−12) + 7 = −5. Đáp án <b>A<\/b>.<br>−19 là lỗi cộng hai phần số tự nhiên như khi hai số cùng dấu.", "hinh": null}, {"id": "I.11", "dang": "p1", "kieu": "mc", "de": "Bỏ dấu ngoặc rồi tính biểu thức A = 15 − (7 − 9) ta được kết quả là:", "options": ["13", "17", "−1", "1"], "dapAn": "B", "kt": "ngoac", "goi1": "Khi bỏ dấu ngoặc có dấu \"−\" đằng trước, ta phải đổi dấu <em>tất cả<\/em> các số hạng trong ngoặc.", "goi2": "Trong ngoặc có hai số hạng là +7 và −9. Sau khi đổi dấu, chúng thành gì?", "giai": "A = 15 − 7 + 9 = 8 + 9 = 17. Đáp án <b>B<\/b>. Thử lại: 7 − 9 = −2 và 15 − (−2) = 17.<br>−1 là lỗi quên đổi dấu số 9: 15 − 7 − 9.", "hinh": null}, {"id": "I.12", "dang": "p1", "kieu": "mc", "de": "Tích của hai số nguyên âm là một số nguyên:", "options": ["âm", "dương", "bằng 0", "không xác định"], "dapAn": "B", "kt": "nhanchia", "goi1": "Muốn nhân hai số nguyên âm, ta nhân phần số tự nhiên của hai số đó với nhau.", "goi2": "Thử với một ví dụ: (−2) · (−3) bằng bao nhiêu?", "giai": "Tích của hai số nguyên cùng dấu luôn là số nguyên dương. Ví dụ (−2) · (−3) = 6. Đáp án <b>B<\/b>.", "hinh": null}, {"id": "I.13", "dang": "p1", "kieu": "mc", "de": "Khi bỏ dấu ngoặc ở biểu thức 25 − (10 − x), ta được biểu thức:", "options": ["25 − 10 − x", "25 + 10 − x", "25 + 10 + x", "25 − 10 + x"], "dapAn": "D", "kt": "ngoac", "goi1": "Trước ngoặc là dấu \"−\": đổi dấu tất cả các số hạng trong ngoặc, dấu \"+\" thành \"−\" và dấu \"−\" thành \"+\".", "goi2": "Số hạng 10 đang mang dấu \"+\", số hạng x đang mang dấu \"−\". Đổi dấu từng số hạng.", "giai": "25 − (10 − x) = 25 − 10 + x. Đáp án <b>D<\/b>.<br>A chỉ đổi dấu số 10 mà quên đổi dấu x. Đây là lỗi hay gặp nhất của quy tắc này.", "hinh": null}, {"id": "I.14", "dang": "p1", "kieu": "mc", "de": "Tính hợp lí tổng sau: S = (−25) + 68 + 25 + (−32).", "options": ["36", "−14", "86", "68"], "dapAn": "A", "kt": "congtru", "goi1": "Dùng tính chất giao hoán và kết hợp để nhóm hai số đối nhau: hai số nguyên đối nhau có tổng bằng 0.", "goi2": "Nhóm [(−25) + 25] và [68 + (−32)].", "giai": "S = [(−25) + 25] + [68 + (−32)] = 0 + 36 = 36. Đáp án <b>A<\/b>.", "hinh": null}, {"id": "I.15", "dang": "p1", "kieu": "mc", "de": "Tìm số nguyên x biết: x − (−12) = 5.", "options": ["7", "17", "−7", "−17"], "dapAn": "C", "kt": "timx", "goi1": "Trừ một số là cộng với số đối của nó: x − (−12) = x + 12.", "goi2": "x + 12 = 5. Số hạng chưa biết bằng tổng trừ số hạng đã biết: x = 5 − 12.", "giai": "x − (−12) = 5<br>x + 12 = 5<br>x = 5 − 12<br>x = −7. Đáp án <b>C<\/b>. Thử lại: −7 + 12 = 5.", "hinh": null}, {"id": "I.16", "dang": "p1", "kieu": "mc", "de": "Lúc 6 giờ nhiệt độ tại đỉnh núi Phan-xi-păng là −3°C, đến trưa nhiệt độ tăng <b>thêm<\/b> 7°C. Nhiệt độ tại đỉnh núi vào lúc trưa là:", "options": ["10°C", "−10°C", "−4°C", "4°C"], "dapAn": "D", "kt": "congtru", "goi1": "\"Tăng thêm 7°C\" nghĩa là lấy nhiệt độ lúc đầu cộng với 7.", "goi2": "Tính (−3) + 7: hai số khác dấu, lấy hiệu hai phần số tự nhiên 7 − 3 rồi xét dấu.", "giai": "Nhiệt độ lúc trưa: (−3) + 7 = 4 (°C). Đáp án <b>D<\/b>.<br>10 là lỗi cộng 3 + 7 mà bỏ mất dấu của −3.", "hinh": null}, {"id": "I.17", "dang": "p1", "kieu": "mc", "de": "Hình nào sau đây có các cạnh đối bằng nhau và song song với nhau, đồng thời bốn góc ở đỉnh đều bằng 90°?", "options": ["Hình chữ nhật", "Hình thoi", "Hình bình hành", "Hình thang cân"], "dapAn": "A", "kt": "tugiac", "goi1": "Hình bình hành, hình thoi cũng có các cạnh đối bằng nhau và song song. Điều kiện nào trong đề giúp phân biệt?", "goi2": "Hình nào luôn có bốn góc bằng nhau và bằng 90°?", "giai": "Bốn góc bằng nhau và bằng 90°, các cạnh đối bằng nhau và song song: đó là hình chữ nhật. Đáp án <b>A<\/b>. Hình thoi, hình bình hành, hình thang cân không nhất thiết có góc vuông.", "hinh": null}, {"id": "I.18", "dang": "p1", "kieu": "mc", "de": "Khẳng định nào sau đây là đúng về hình thoi?", "options": ["Hình thoi có 4 góc vuông", "Hình thoi có độ dài hai đường chéo bằng nhau", "Hình thoi có hai đường chéo vuông góc với nhau", "Hình thoi không có tâm đối xứng"], "dapAn": "C", "kt": "tugiac", "goi1": "Nhớ lại nhận xét về hình thoi: cạnh, đường chéo, góc đối. Hình chữ nhật mới có bốn góc vuông và hai đường chéo bằng nhau.", "goi2": "Vẽ nhanh một hình thoi \"dẹt\": các góc có vuông không? Hai đường chéo có dài bằng nhau không? Chúng cắt nhau tạo thành góc bao nhiêu độ?", "giai": "Trong hình thoi, hai đường chéo vuông góc với nhau: C đúng. A và B là đặc điểm của hình chữ nhật. D sai vì giao điểm hai đường chéo là tâm đối xứng của hình thoi. Đáp án <b>C<\/b>.", "hinh": null}, {"id": "I.19", "dang": "p1", "kieu": "mc", "de": "Một mảnh vườn hình bình hành có cạnh đáy dài 12 m, chiều cao tương ứng 8 m (như hình vẽ). Diện tích của mảnh vườn là:", "options": ["40 m²", "48 m²", "192 m²", "96 m²"], "dapAn": "D", "kt": "chuvi", "goi1": "Diện tích hình bình hành: S = ah, với a là cạnh, h là chiều cao tương ứng.", "goi2": "Lấy cạnh đáy nhân với chiều cao tương ứng, không chia 2 và không nhân 2.", "giai": "S = 12 · 8 = 96 (m²). Đáp án <b>D<\/b>.<br>48 là lỗi chia 2 (nhầm với hình thoi hoặc hình tam giác); 40 = 2 · (12 + 8) là lỗi tính như chu vi.", "hinh": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 200\" width=\"340\" height=\"200\" role=\"img\" aria-label=\"Hình bình hành có cạnh đáy 12 m, chiều cao tương ứng 8 m\"><rect width=\"340\" height=\"200\" fill=\"#fff\"/><polygon points=\"50,150 250,150 300,45 100,45\" fill=\"#eaf4ff\" stroke=\"#000\" stroke-width=\"2\"/><line x1=\"100\" y1=\"45\" x2=\"100\" y2=\"150\" stroke=\"#000\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><polyline points=\"100,138 112,138 112,150\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.5\"/><text x=\"150\" y=\"174\" font-family=\"Arial, sans-serif\" font-size=\"16\" text-anchor=\"middle\">12 m<\/text><text x=\"110\" y=\"104\" font-family=\"Arial, sans-serif\" font-size=\"16\" text-anchor=\"start\">8 m<\/text><\/svg>"}, {"id": "I.20", "dang": "p1", "kieu": "mc", "de": "Trong các hình sau, hình nào là hình có tâm đối xứng?", "options": ["Tam giác đều", "Hình bình hành", "Hình thang cân", "Tam giác vuông"], "dapAn": "B", "kt": "doixung", "goi1": "Hình có tâm đối xứng O: quay hình nửa vòng quanh O thì hình trùng với chính nó.", "goi2": "Tưởng tượng quay từng hình nửa vòng (lộn ngược lại). Hình nào vẫn nằm đúng chỗ cũ?", "giai": "Hình bình hành có tâm đối xứng là giao điểm của hai đường chéo. Tam giác đều, hình thang cân, tam giác vuông khi quay nửa vòng đều bị \"lộn ngược\", không trùng với vị trí cũ. Đáp án <b>B<\/b>.", "hinh": null}, {"id": "I.21", "dang": "p1", "kieu": "mc", "de": "Số trục đối xứng của hình vuông là:", "options": ["4", "2", "1", "6"], "dapAn": "A", "kt": "doixung", "goi1": "Trục đối xứng là đường thẳng chia hình thành hai phần mà nếu gấp theo đường thẳng đó thì hai phần chồng khít lên nhau.", "goi2": "Gấp tờ giấy hình vuông: có mấy cách gấp theo hai cạnh đối diện, mấy cách gấp theo đường chéo?", "giai": "Hình vuông có 4 trục đối xứng: 2 đường thẳng đi qua trung điểm hai cạnh đối diện và 2 đường chéo. Đáp án <b>A<\/b>.<br>2 là số trục của hình chữ nhật và của hình thoi; 6 là của hình lục giác đều.", "hinh": null}, {"id": "I.22", "dang": "p1", "kieu": "mc", "de": "Trong các biển báo giao thông sau đây, biển nào <b>không<\/b> có trục đối xứng?", "options": ["Hình a", "Hình c", "Hình b", "Hình d"], "dapAn": "B", "kt": "doixung", "goi1": "Vẽ trong đầu một đường thẳng đứng đi qua đỉnh trên cùng của biển. Gấp theo đường đó, hai nửa có chồng khít không?", "goi2": "Nhìn phần hình vẽ bên trong: biển nào có một chi tiết chỉ nằm ở <em>một bên<\/em>?", "giai": "Biển ở Hình a, b, d đều có trục đối xứng là đường thẳng đứng đi qua đỉnh trên. Biển ở Hình c có nhánh rẽ chỉ ở bên phải nên không gấp chồng khít được. Đáp án <b>B<\/b> (Hình c).", "hinh": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 300\" width=\"340\" height=\"300\" role=\"img\" aria-label=\"Bốn biển báo giao thông hình tam giác: a) đường bị hẹp hai bên; b) hàng rào đường sắt; c) mũi tên có nhánh rẽ ở bên phải; d) dấu chấm than\"><rect width=\"340\" height=\"300\" fill=\"#fff\"/><polygon points=\"85,8 23,116 147,116\" fill=\"#8a8a8a\" stroke=\"#000\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"85,28 40,106 130,106\" fill=\"#e6e6e6\" stroke=\"#000\" stroke-width=\"1.5\"/><path d=\"M81,54 V64 L73,72 V98 M89,54 V64 L97,72 V98\" fill=\"none\" stroke=\"#000\" stroke-width=\"4\"/><text x=\"85\" y=\"140\" font-family=\"Arial, sans-serif\" font-size=\"16\" text-anchor=\"middle\">Hình a<\/text><polygon points=\"255,8 193,116 317,116\" fill=\"#8a8a8a\" stroke=\"#000\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"255,28 210,106 300,106\" fill=\"#e6e6e6\" stroke=\"#000\" stroke-width=\"1.5\"/><line x1=\"241\" y1=\"60\" x2=\"241\" y2=\"101\" stroke=\"#000\" stroke-width=\"3\"/><line x1=\"248\" y1=\"60\" x2=\"248\" y2=\"101\" stroke=\"#000\" stroke-width=\"3\"/><line x1=\"255\" y1=\"60\" x2=\"255\" y2=\"101\" stroke=\"#000\" stroke-width=\"3\"/><line x1=\"262\" y1=\"60\" x2=\"262\" y2=\"101\" stroke=\"#000\" stroke-width=\"3\"/><line x1=\"269\" y1=\"60\" x2=\"269\" y2=\"101\" stroke=\"#000\" stroke-width=\"3\"/><line x1=\"235\" y1=\"68\" x2=\"275\" y2=\"68\" stroke=\"#000\" stroke-width=\"3\"/><line x1=\"235\" y1=\"94\" x2=\"275\" y2=\"94\" stroke=\"#000\" stroke-width=\"3\"/><text x=\"255\" y=\"140\" font-family=\"Arial, sans-serif\" font-size=\"16\" text-anchor=\"middle\">Hình b<\/text><polygon points=\"85,156 23,264 147,264\" fill=\"#8a8a8a\" stroke=\"#000\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"85,176 40,254 130,254\" fill=\"#e6e6e6\" stroke=\"#000\" stroke-width=\"1.5\"/><path d=\"M83,200 L95,216 H103 V225 H95 V248 L83,234 L71,248 V216 Z\" fill=\"#000\"/><text x=\"85\" y=\"288\" font-family=\"Arial, sans-serif\" font-size=\"16\" text-anchor=\"middle\">Hình c<\/text><polygon points=\"255,156 193,264 317,264\" fill=\"#8a8a8a\" stroke=\"#000\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"255,176 210,254 300,254\" fill=\"#e6e6e6\" stroke=\"#000\" stroke-width=\"1.5\"/><path d=\"M249,202 Q255,194 261,202 L255,236 Z\" fill=\"#000\"/><circle cx=\"255\" cy=\"244\" r=\"4.5\"/><text x=\"255\" y=\"288\" font-family=\"Arial, sans-serif\" font-size=\"16\" text-anchor=\"middle\">Hình d<\/text><\/svg>"}, {"id": "II.1", "dang": "p2", "kieu": "ds", "de": "Nhiệt độ trung bình vào tháng 1 tại bốn thành phố trên thế giới được ghi lại như sau: Moskva (Nga) là −8°C; Seoul (Hàn Quốc) là −2°C; Hà Nội (Việt Nam) là 17°C; Ottawa (Canada) là −10°C.", "y": [{"de": "Nhiệt độ tại thành phố Ottawa được biểu diễn bởi số nguyên âm là −10.", "dung": true}, {"de": "Số đối của số biểu diễn nhiệt độ tại thành phố Seoul là −2.", "dung": false}, {"de": "Nhiệt độ trung bình tại Moskva cao hơn nhiệt độ trung bình tại Seoul.", "dung": false}, {"de": "Sắp xếp nhiệt độ của bốn thành phố theo thứ tự tăng dần ta được dãy số: −10; −8; −2; 17.", "dung": true}], "kt": "songuyen", "goi1": "Muốn tìm số đối của một số, ta đổi dấu của nó. So sánh hai số âm: phần số tự nhiên lớn hơn thì số âm đó nhỏ hơn.", "goi2": "b) Seoul là −2; số đối của −2 là gì? c) So sánh −8 và −2: số nào lớn hơn? d) Kiểm tra lần lượt từng cặp số đứng cạnh nhau.", "giai": "a) <b>Đúng<\/b>.<br>b) <b>Sai<\/b>: nhiệt độ Seoul là −2, số đối của −2 là 2.<br>c) <b>Sai<\/b>: −8 &lt; −2 nên Moskva lạnh hơn Seoul.<br>d) <b>Đúng<\/b>: −10 &lt; −8 &lt; −2 &lt; 17.", "hinh": null}, {"id": "II.2", "dang": "p2", "kieu": "ds", "de": "Cho hai biểu thức số nguyên: A = 25 − (15 − 32) và B = (−12) · 5 + (−40) : (−8).", "y": [{"de": "Khi bỏ dấu ngoặc ở biểu thức A, ta được: A = 25 − 15 − 32.", "dung": false}, {"de": "Tích (−12) · 5 là một số nguyên âm, còn thương (−40) : (−8) là một số nguyên dương.", "dung": true}, {"de": "Giá trị của biểu thức A bằng 42.", "dung": true}, {"de": "Tổng giá trị của hai biểu thức A + B bằng −13.", "dung": true}], "kt": "ngoac", "goi1": "Bỏ ngoặc có dấu \"−\" đằng trước: đổi dấu mọi số hạng. Nhân, chia hai số khác dấu được số âm; cùng dấu được số dương.", "goi2": "a) Số 32 trong ngoặc mang dấu \"−\", khi bỏ ngoặc phải thành dấu gì? c) Tính A sau khi bỏ ngoặc đúng. d) B = −60 + 5 = ? rồi cộng với A.", "giai": "a) <b>Sai<\/b>: A = 25 − 15 + 32.<br>b) <b>Đúng<\/b>: (−12) · 5 = −60; (−40) : (−8) = 5.<br>c) <b>Đúng<\/b>: A = 25 − 15 + 32 = 10 + 32 = 42.<br>d) <b>Đúng<\/b>: B = −60 + 5 = −55; A + B = 42 + (−55) = −13.", "hinh": null}, {"id": "II.3", "dang": "p2", "kieu": "ds", "de": "Trong giờ học thực hành hình học trực quan, bạn An quan sát và nêu nhận xét về đặc điểm của các hình phẳng đặc biệt đã học.", "y": [{"de": "Hình lục giác đều có 6 cạnh bằng nhau và 6 góc ở đỉnh bằng nhau, mỗi góc bằng 120°.", "dung": true}, {"de": "Hình chữ nhật có bốn cạnh bằng nhau và bốn góc vuông.", "dung": false}, {"de": "Trong hình thoi, hai đường chéo vuông góc với nhau và cắt nhau tại trung điểm của mỗi đường.", "dung": true}, {"de": "Hình thang cân và hình bình hành đều có hai đường chéo bằng nhau.", "dung": false}], "kt": "tugiac", "goi1": "Mỗi ý có <em>hai<\/em> điều được nhắc tới. Chỉ cần một điều không đúng thì cả ý là Sai.", "goi2": "b) Hình chữ nhật có các cạnh <em>đối<\/em> bằng nhau, có chắc cả bốn cạnh bằng nhau không? d) Vẽ một hình bình hành \"nghiêng\" nhiều: hai đường chéo có dài bằng nhau không?", "giai": "a) <b>Đúng<\/b> (nhận xét về hình lục giác đều).<br>b) <b>Sai<\/b>: hình chữ nhật chỉ chắc chắn có các cạnh <em>đối<\/em> bằng nhau; bốn cạnh bằng nhau và bốn góc vuông là hình vuông.<br>c) <b>Đúng<\/b>: hai đường chéo của hình thoi vuông góc; giao điểm của chúng là tâm đối xứng nên là trung điểm của mỗi đường.<br>d) <b>Sai<\/b>: hình thang cân có hai đường chéo bằng nhau, nhưng hình bình hành thì không nhất thiết; hai đường chéo của nó chỉ cắt nhau tại trung điểm của mỗi đường.", "hinh": null}, {"id": "II.4", "dang": "p2", "kieu": "ds", "de": "Cho các hình phẳng sau: hình vuông, hình chữ nhật, hình thoi, hình bình hành và tam giác đều.", "y": [{"de": "Cả 5 hình đã cho đều là các hình có trục đối xứng.", "dung": false}, {"de": "Hình bình hành nhận giao điểm của hai đường chéo làm tâm đối xứng.", "dung": true}, {"de": "Hình vuông có 4 trục đối xứng, còn hình chữ nhật và hình thoi mỗi hình đều có 2 trục đối xứng.", "dung": true}, {"de": "Tam giác đều có 3 trục đối xứng và có 1 tâm đối xứng.", "dung": false}], "kt": "doixung", "goi1": "Trục đối xứng: gấp hình lại thì chồng khít. Tâm đối xứng: quay hình nửa vòng thì trùng với chính nó. Một hình có thể có cái này mà không có cái kia.", "goi2": "a) Cắt một hình bình hành bằng giấy rồi thử gấp: có đường nào để hai nửa chồng khít không? d) Quay tam giác đều nửa vòng: đỉnh trên quay xuống dưới, có trùng hình cũ không?", "giai": "a) <b>Sai<\/b>: hình bình hành (nói chung) không có trục đối xứng.<br>b) <b>Đúng<\/b>.<br>c) <b>Đúng<\/b>: hình chữ nhật có 2 trục đi qua trung điểm hai cạnh đối diện; hình thoi có 2 trục là hai đường chéo; hình vuông có cả 4.<br>d) <b>Sai<\/b>: tam giác đều có 3 trục đối xứng nhưng không có tâm đối xứng.", "hinh": null}, {"id": "III.1", "dang": "p3", "kieu": "fill", "de": "Tìm chữ số x sao cho số tự nhiên <span class=\"ov\">321x<\/span> chia hết cho cả 2 và 5.", "o": [{"nhan": "x =", "loai": "so", "dapAn": ["0"]}], "kt": "dauhieu", "goi1": "Số chia hết cho 2 có chữ số tận cùng là 0; 2; 4; 6; 8. Số chia hết cho 5 có chữ số tận cùng là 0 hoặc 5.", "goi2": "Chữ số nào có mặt trong <em>cả hai<\/em> danh sách trên?", "giai": "<span class=\"ov\">321x<\/span> chia hết cho cả 2 và 5 khi chữ số tận cùng là 0. Vậy x = <b>0<\/b> (số 3 210).", "hinh": null}, {"id": "III.2", "dang": "p3", "kieu": "fill", "de": "Tìm chữ số x <b>nhỏ nhất<\/b> để số <span class=\"ov\">72x<\/span> chia hết cho 9.", "o": [{"nhan": "x =", "loai": "so", "dapAn": ["0"]}], "kt": "dauhieu", "goi1": "Số chia hết cho 9 khi tổng các chữ số của nó chia hết cho 9.", "goi2": "Tổng các chữ số là 7 + 2 + x = 9 + x. Những chữ số x nào làm 9 + x chia hết cho 9? Chọn chữ số nhỏ nhất; nhớ rằng 0 cũng là chữ số.", "giai": "Tổng các chữ số: 7 + 2 + x = 9 + x. Tổng này chia hết cho 9 khi x = 0 hoặc x = 9. Chữ số nhỏ nhất là x = <b>0<\/b> (720 = 9 · 80).", "hinh": null}, {"id": "III.3", "dang": "p3", "kieu": "fill", "de": "Có bao nhiêu số tự nhiên là ước của 18?", "o": [{"nhan": "Có", "loai": "so", "dapAn": ["6"], "donVi": "số"}], "kt": "chiahet", "goi1": "Lần lượt chia 18 cho các số tự nhiên từ 1 đến 18, số nào chia hết thì là ước.", "goi2": "Viết 18 thành tích hai số: 1 · 18; 2 · ?; 3 · ? rồi đếm tất cả các thừa số khác nhau.", "giai": "18 = 1 · 18 = 2 · 9 = 3 · 6 nên Ư(18) = {1; 2; 3; 6; 9; 18}. Có <b>6<\/b> số.", "hinh": null}, {"id": "III.4", "dang": "p3", "kieu": "fill", "de": "Tính giá trị của biểu thức: B = 100 − [60 − (9 − 2)<sup>2<\/sup>].", "o": [{"nhan": "B =", "loai": "so", "dapAn": ["89"]}], "kt": "thutu", "goi1": "Thứ tự: ngoặc tròn → luỹ thừa → ngoặc vuông → phép trừ bên ngoài.", "goi2": "(9 − 2)<sup>2<\/sup> = 7<sup>2<\/sup> = 49. Tính tiếp 60 − 49 rồi lấy 100 trừ đi kết quả đó.", "giai": "B = 100 − [60 − 7<sup>2<\/sup>] = 100 − [60 − 49] = 100 − 11 = <b>89<\/b>.", "hinh": null, "am": true}, {"id": "III.5", "dang": "p3", "kieu": "fill", "de": "Một hình thoi có độ dài hai đường chéo lần lượt là 8 cm và 12 cm (như hình vẽ). Tính diện tích của hình thoi đó.", "o": [{"nhan": "S =", "loai": "so", "dapAn": ["48"], "donVi": "cm²"}], "kt": "chuvi", "goi1": "Diện tích hình thoi bằng nửa tích độ dài hai đường chéo.", "goi2": "Nhân 8 với 12 rồi đừng quên chia 2.", "giai": "S = 8 · 12 : 2 = 96 : 2 = <b>48<\/b> (cm²).", "hinh": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 210\" width=\"340\" height=\"210\" role=\"img\" aria-label=\"Hình thoi có hai đường chéo dài 12 cm và 8 cm\"><rect width=\"340\" height=\"210\" fill=\"#fff\"/><polygon points=\"170,30 290,105 170,180 50,105\" fill=\"#eaf4ff\" stroke=\"#000\" stroke-width=\"2\"/><line x1=\"50\" y1=\"105\" x2=\"290\" y2=\"105\" stroke=\"#000\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><line x1=\"170\" y1=\"30\" x2=\"170\" y2=\"180\" stroke=\"#000\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><text x=\"212\" y=\"98\" font-family=\"Arial, sans-serif\" font-size=\"16\" text-anchor=\"middle\">12 cm<\/text><text x=\"162\" y=\"84\" font-family=\"Arial, sans-serif\" font-size=\"16\" text-anchor=\"end\">8 cm<\/text><\/svg>"}, {"id": "III.6", "dang": "p3", "kieu": "fill", "de": "Một mảnh đất hình vuông có chu vi bằng 36 m. Tính diện tích của mảnh đất đó.", "o": [{"nhan": "S =", "loai": "so", "dapAn": ["81"], "donVi": "m²"}], "kt": "chuvi", "goi1": "Hình vuông cạnh a: chu vi C = 4a, diện tích S = a<sup>2<\/sup>. Muốn có diện tích, phải tìm độ dài cạnh trước.", "goi2": "Độ dài cạnh là 36 : 4 = ? (m). Sau đó lấy cạnh nhân cạnh.", "giai": "Độ dài cạnh mảnh đất: 36 : 4 = 9 (m).<br>Diện tích mảnh đất: 9 · 9 = <b>81<\/b> (m²).", "hinh": null}, {"id": "III.7", "dang": "p3", "kieu": "fill", "de": "Tính giá trị của biểu thức: C = (−15) + 42 − (−25) − 12.", "o": [{"nhan": "C =", "loai": "so", "dapAn": ["40"]}], "kt": "congtru", "goi1": "Viết tổng không còn dấu ngoặc: trừ đi số âm là cộng với số đối của nó.", "goi2": "C = −15 + 42 + 25 − 12. Nhóm 42 − 12 và −15 + 25 cho tròn chục.", "giai": "C = −15 + 42 + 25 − 12 = (42 − 12) + (−15 + 25) = 30 + 10 = <b>40<\/b>.", "hinh": null, "am": true}, {"id": "III.8", "dang": "p3", "kieu": "fill", "de": "Tìm số nguyên x thoả mãn: 2x + 15 = −11.", "o": [{"nhan": "x =", "loai": "so", "dapAn": ["-13"]}], "kt": "timx", "goi1": "Coi 2x là số hạng chưa biết: số hạng chưa biết = tổng − số hạng đã biết.", "goi2": "2x = −11 − 15. Tính ra số âm nào? Sau đó chia cho 2.", "giai": "2x + 15 = −11<br>2x = −11 − 15<br>2x = −26<br>x = −26 : 2<br>x = <b>−13<\/b>.<br>Thử lại: 2 · (−13) + 15 = −26 + 15 = −11.", "hinh": null, "am": true}, {"id": "B1.1", "dang": "b1", "kieu": "fill", "de": "Tính (hợp lí nếu có thể):<br>(−37) + 14 + 26 + 37", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["0"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["40"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["40"]}], "kt": "congtru", "goi1": "Nhóm hai số đối nhau với nhau; nhóm hai số có tổng tròn chục với nhau.", "goi2": "(−37) và 37 là hai số đối nhau: tổng bằng bao nhiêu? 14 + 26 tròn chục nào?", "giai": "(−37) + 14 + 26 + 37 = [(−37) + 37] + (14 + 26) = 0 + 40 = <b>40<\/b>.", "hinh": null, "mau": "= [(−37) + 37] + (14 + 26)<br>= {0} + {1}<br>= {2}", "am": true}, {"id": "B1.2", "dang": "b1", "kieu": "fill", "de": "Tính (hợp lí nếu có thể):<br>15 + 23 + (−25) + (−23)", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["0"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["-10"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["-10"]}], "kt": "congtru", "goi1": "Nhóm 23 với số đối của nó. Cộng hai số khác dấu: lấy hiệu hai phần số tự nhiên, dấu theo số có phần số tự nhiên lớn hơn.", "goi2": "15 + (−25): hiệu là 10, phần lớn hơn là 25 mang dấu gì?", "giai": "15 + 23 + (−25) + (−23) = [23 + (−23)] + [15 + (−25)] = 0 + (−10) = <b>−10<\/b>.", "hinh": null, "mau": "= [23 + (−23)] + [15 + (−25)]<br>= {0} + ({1})<br>= {2}", "am": true}, {"id": "B1.3", "dang": "b1", "kieu": "fill", "de": "Tính (hợp lí nếu có thể):<br>60 + 33 + (−50) + (−33)", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["10"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["0"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["10"]}], "kt": "congtru", "goi1": "Tìm hai số đối nhau trong tổng trước; hai số còn lại cũng dễ cộng.", "goi2": "60 + (−50) là phép cộng hai số khác dấu, phần 60 lớn hơn nên kết quả mang dấu dương.", "giai": "60 + 33 + (−50) + (−33) = [60 + (−50)] + [33 + (−33)] = 10 + 0 = <b>10<\/b>.", "hinh": null, "mau": "= [60 + (−50)] + [33 + (−33)]<br>= {0} + {1}<br>= {2}", "am": true}, {"id": "B1.4", "dang": "b1", "kieu": "fill", "de": "Tính (hợp lí nếu có thể):<br>(7 · 3 − 3) : (−6)", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["21"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["18"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["-3"]}], "kt": "nhanchia", "goi1": "Trong ngoặc trước: nhân trước, trừ sau. Chia hai số khác dấu được số âm.", "goi2": "7 · 3 = ?; trừ 3 được bao nhiêu? Số dương chia cho số âm được số âm.", "giai": "(7 · 3 − 3) : (−6) = (21 − 3) : (−6) = 18 : (−6) = <b>−3<\/b>.", "hinh": null, "mau": "= ({0} − 3) : (−6)<br>= {1} : (−6)<br>= {2}", "am": true}, {"id": "B1.5", "dang": "b1", "kieu": "fill", "de": "Tính (hợp lí nếu có thể):<br>(−5 + 9) · (−4)", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["4"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["-16"]}], "kt": "nhanchia", "goi1": "Tính trong ngoặc trước, rồi nhân hai số khác dấu: tích mang dấu \"−\".", "goi2": "−5 + 9 là cộng hai số khác dấu: 9 − 5 và lấy dấu của 9.", "giai": "(−5 + 9) · (−4) = 4 · (−4) = <b>−16<\/b>.", "hinh": null, "mau": "= {0} · (−4)<br>= {1}", "am": true}, {"id": "B1.6", "dang": "b1", "kieu": "fill", "de": "Tính (hợp lí nếu có thể):<br>72 : (−6 · 2 + 4)", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["-12"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["-8"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["-9"]}], "kt": "nhanchia", "goi1": "Trong ngoặc: nhân trước, cộng sau. Đừng lấy 2 + 4 trước.", "goi2": "−6 · 2 là tích hai số khác dấu. Lấy kết quả cộng với 4: hai số khác dấu, kết quả âm hay dương?", "giai": "72 : (−6 · 2 + 4) = 72 : (−12 + 4) = 72 : (−8) = <b>−9<\/b>.<br>Lỗi hay gặp: tính 2 + 4 = 6 trước rồi lấy −6 · 6 = −36.", "hinh": null, "mau": "= 72 : ({0} + 4)<br>= 72 : ({1})<br>= {2}", "am": true}, {"id": "B1.7", "dang": "b1", "kieu": "fill", "de": "Tính (hợp lí nếu có thể):<br>−3 · 7 − 4 · (−5) + 1", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["-21"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["-20"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["0"]}], "kt": "nhanchia", "goi1": "Nhân trước, cộng trừ sau. Ô 1 là tích −3 · 7, ô 2 là tích 4 · (−5).", "goi2": "Trừ đi số âm là cộng với số đối: −21 − (−20) = −21 + 20. Rồi cộng 1.", "giai": "−3 · 7 − 4 · (−5) + 1 = −21 − (−20) + 1 = −21 + 20 + 1 = −1 + 1 = <b>0<\/b>.", "hinh": null, "mau": "= {0} − ({1}) + 1<br>= {2}", "am": true}, {"id": "B1.8", "dang": "b1", "kieu": "xep", "de": "Tính (hợp lí nếu có thể):<br>(−16) + (−209) + (−14) + 209<br><span class=\"chu-hinh\">Các bước giải bị xáo trộn. Em bấm các bước theo đúng thứ tự.<\/span>", "buoc": ["= (−30) + 0", "= (−16) + (−14) + (−209) + 209", "= −30", "= [(−16) + (−14)] + [(−209) + 209]"], "dapAn": [1, 3, 0, 2], "kt": "congtru", "goi1": "Dùng tính chất giao hoán để đổi chỗ các số hạng trước, rồi mới dùng tính chất kết hợp để nhóm lại.", "goi2": "Bước đầu tiên chỉ đổi chỗ, chưa có ngoặc vuông. Bước cuối cùng là kết quả.", "giai": "(−16) + (−209) + (−14) + 209<br>= (−16) + (−14) + (−209) + 209 &nbsp;<em>(giao hoán)<\/em><br>= [(−16) + (−14)] + [(−209) + 209] &nbsp;<em>(kết hợp)<\/em><br>= (−30) + 0<br>= <b>−30<\/b>.", "hinh": null}, {"id": "B1.9", "dang": "b1", "kieu": "fill", "de": "Tính (hợp lí nếu có thể):<br>35 · 18 − 5 · 7 · 28", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["35"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["-10"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["-350"]}], "kt": "nhanchia", "goi1": "Tìm thừa số chung đang \"giấu mặt\": 5 · 7 bằng bao nhiêu? Sau đó dùng a · b − a · c = a · (b − c).", "goi2": "18 − 28 là số bé trừ số lớn nên kết quả âm. Nhân số dương với số âm được số âm.", "giai": "35 · 18 − 5 · 7 · 28 = 35 · 18 − 35 · 28 = 35 · (18 − 28) = 35 · (−10) = <b>−350<\/b>.", "hinh": null, "mau": "= 35 · 18 − {0} · 28<br>= 35 · (18 − 28)<br>= 35 · ({1})<br>= {2}", "am": true}, {"id": "B1.10", "dang": "b1", "kieu": "fill", "de": "Tính (hợp lí nếu có thể):<br>31 · (−18) + 31 · (−81) − 31", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["1"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["-100"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["-3100"]}], "kt": "nhanchia", "goi1": "Đặt 31 làm thừa số chung. Số hạng cuối 31 = 31 · 1 nên trong ngoặc vẫn còn một số, không được bỏ mất.", "goi2": "Trong ngoặc: (−18) + (−81) = −99, rồi trừ thêm 1.", "giai": "31 · (−18) + 31 · (−81) − 31 = 31 · [(−18) + (−81) − 1] = 31 · (−100) = <b>−3 100<\/b>.<br>Lỗi hay gặp: quên số 1, tính ra 31 · (−99).", "hinh": null, "mau": "= 31 · [(−18) + (−81) − {0}]<br>= 31 · ({1})<br>= {2}", "am": true}, {"id": "B1.11", "dang": "b1", "kieu": "fill", "de": "Tính (hợp lí nếu có thể):<br>(−12) · 47 + (−12) · 52 + (−12)", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["1"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["100"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["-1200"]}], "kt": "nhanchia", "goi1": "Thừa số chung là −12. Số hạng cuối (−12) = (−12) · 1.", "goi2": "47 + 52 cộng thêm số ở ô 1 thì tròn trăm. Tích của số âm và số dương là số âm.", "giai": "(−12) · 47 + (−12) · 52 + (−12) = (−12) · (47 + 52 + 1) = (−12) · 100 = <b>−1 200<\/b>.", "hinh": null, "mau": "= (−12) · (47 + 52 + {0})<br>= (−12) · {1}<br>= {2}", "am": true}, {"id": "B1.12", "dang": "b1", "kieu": "fill", "de": "Tính (hợp lí nếu có thể):<br>−48 + 48 · (−78) + 48 · (−21)", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["-1"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["-100"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["-4800"]}], "kt": "nhanchia", "goi1": "Muốn đặt 48 làm thừa số chung, hãy viết −48 thành 48 nhân với một số.", "goi2": "48 nhân với số nào thì được −48? Cộng ba số âm: cộng các phần số tự nhiên 1 + 78 + 21 rồi đặt dấu \"−\".", "giai": "−48 + 48 · (−78) + 48 · (−21) = 48 · [(−1) + (−78) + (−21)] = 48 · (−100) = <b>−4 800<\/b>.", "hinh": null, "mau": "= 48 · ({0}) + 48 · (−78) + 48 · (−21)<br>= 48 · [(−1) + (−78) + (−21)]<br>= 48 · ({1})<br>= {2}", "am": true}, {"id": "B2.1", "dang": "b2", "kieu": "fill", "de": "Bỏ dấu ngoặc rồi tính:<br>−7 264 + (1 543 + 7 264)", "o": [{"nhan": "ô 1:", "loai": "dau", "dapAn": ["+"]}, {"nhan": "ô 2:", "loai": "dau", "dapAn": ["+"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["1543"]}], "kt": "ngoac", "goi1": "Ngoặc có dấu \"+\" đằng trước: giữ nguyên dấu các số hạng. Ngoặc có dấu \"−\" đằng trước: đổi dấu <em>tất cả<\/em> các số hạng.", "goi2": "Trước ngoặc là dấu \"+\". Sau khi bỏ ngoặc, tìm hai số đối nhau.", "giai": "−7 264 + (1 543 + 7 264) = −7 264 + 1 543 + 7 264 = (−7 264 + 7 264) + 1 543 = 0 + 1 543 = <b>1 543<\/b>.", "hinh": null, "mau": "= −7 264 {0} 1 543 {1} 7 264<br>= {2}", "am": true}, {"id": "B2.2", "dang": "b2", "kieu": "fill", "de": "Bỏ dấu ngoặc rồi tính:<br>(144 − 97) − 144", "o": [{"nhan": "ô 1:", "loai": "dau", "dapAn": ["-"]}, {"nhan": "ô 2:", "loai": "dau", "dapAn": ["-"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["-97"]}], "kt": "ngoac", "goi1": "Ngoặc có dấu \"+\" đằng trước: giữ nguyên dấu các số hạng. Ngoặc có dấu \"−\" đằng trước: đổi dấu <em>tất cả<\/em> các số hạng.", "goi2": "Ngoặc đứng đầu biểu thức, đằng trước không có dấu \"−\" nên giữ nguyên dấu. Rồi nhóm 144 − 144.", "giai": "(144 − 97) − 144 = 144 − 97 − 144 = (144 − 144) − 97 = 0 − 97 = <b>−97<\/b>.", "hinh": null, "mau": "= 144 {0} 97 {1} 144<br>= {2}", "am": true}, {"id": "B2.3", "dang": "b2", "kieu": "fill", "de": "Bỏ dấu ngoặc rồi tính:<br>(−145) − (18 − 145)", "o": [{"nhan": "ô 1:", "loai": "dau", "dapAn": ["-"]}, {"nhan": "ô 2:", "loai": "dau", "dapAn": ["+"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["-18"]}], "kt": "ngoac", "goi1": "Ngoặc có dấu \"+\" đằng trước: giữ nguyên dấu các số hạng. Ngoặc có dấu \"−\" đằng trước: đổi dấu <em>tất cả<\/em> các số hạng.", "goi2": "Trước ngoặc là dấu \"−\": +18 đổi thành −18, còn −145 đổi thành gì?", "giai": "(−145) − (18 − 145) = −145 − 18 + 145 = (−145 + 145) − 18 = 0 − 18 = <b>−18<\/b>.", "hinh": null, "mau": "= −145 {0} 18 {1} 145<br>= {2}", "am": true}, {"id": "B2.4", "dang": "b2", "kieu": "fill", "de": "Bỏ dấu ngoặc rồi tính:<br>111 + (−11 + 27)", "o": [{"nhan": "ô 1:", "loai": "dau", "dapAn": ["-"]}, {"nhan": "ô 2:", "loai": "dau", "dapAn": ["+"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["127"]}], "kt": "ngoac", "goi1": "Ngoặc có dấu \"+\" đằng trước: giữ nguyên dấu các số hạng. Ngoặc có dấu \"−\" đằng trước: đổi dấu <em>tất cả<\/em> các số hạng.", "goi2": "Trước ngoặc là dấu \"+\": dấu của −11 và +27 giữ nguyên. Nhóm 111 − 11 cho tròn trăm.", "giai": "111 + (−11 + 27) = 111 − 11 + 27 = 100 + 27 = <b>127<\/b>.", "hinh": null, "mau": "= 111 {0} 11 {1} 27<br>= {2}", "am": true}, {"id": "B2.5", "dang": "b2", "kieu": "fill", "de": "Bỏ dấu ngoặc rồi tính:<br>(27 + 514) − (486 − 73)", "o": [{"nhan": "ô 1:", "loai": "dau", "dapAn": ["-"]}, {"nhan": "ô 2:", "loai": "dau", "dapAn": ["+"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["100"]}, {"nhan": "ô 4:", "loai": "so", "dapAn": ["28"]}, {"nhan": "ô 5:", "loai": "so", "dapAn": ["128"]}], "kt": "ngoac", "goi1": "Ngoặc có dấu \"+\" đằng trước: giữ nguyên dấu các số hạng. Ngoặc có dấu \"−\" đằng trước: đổi dấu <em>tất cả<\/em> các số hạng.", "goi2": "Ngoặc thứ hai có dấu \"−\" đằng trước: đổi dấu cả 486 và −73. Sau đó tính từng nhóm.", "giai": "(27 + 514) − (486 − 73) = 27 + 514 − 486 + 73 = (27 + 73) + (514 − 486) = 100 + 28 = <b>128<\/b>.", "hinh": null, "mau": "= 27 + 514 {0} 486 {1} 73<br>= (27 + 73) + (514 − 486)<br>= {2} + {3}<br>= {4}", "am": true}, {"id": "B2.6", "dang": "b2", "kieu": "fill", "de": "Bỏ dấu ngoặc rồi tính:<br>(36 + 79) + (145 − 79 − 36)", "o": [{"nhan": "ô 1:", "loai": "dau", "dapAn": ["+"]}, {"nhan": "ô 2:", "loai": "dau", "dapAn": ["-"]}, {"nhan": "ô 3:", "loai": "dau", "dapAn": ["-"]}, {"nhan": "ô 4:", "loai": "so", "dapAn": ["145"]}], "kt": "ngoac", "goi1": "Ngoặc có dấu \"+\" đằng trước: giữ nguyên dấu các số hạng. Ngoặc có dấu \"−\" đằng trước: đổi dấu <em>tất cả<\/em> các số hạng.", "goi2": "Cả hai ngoặc đều không đổi dấu. Tìm các cặp số đối nhau: 36 và −36; 79 và −79.", "giai": "(36 + 79) + (145 − 79 − 36) = 36 + 79 + 145 − 79 − 36 = (36 − 36) + (79 − 79) + 145 = <b>145<\/b>.", "hinh": null, "mau": "= 36 + 79 {0} 145 {1} 79 {2} 36<br>= {3}", "am": true}, {"id": "B2.7", "dang": "b2", "kieu": "fill", "de": "Bỏ dấu ngoặc rồi tính:<br>10 − [12 − (−9 − 1)]", "o": [{"nhan": "ô 1:", "loai": "dau", "dapAn": ["+"]}, {"nhan": "ô 2:", "loai": "dau", "dapAn": ["+"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["22"]}, {"nhan": "ô 4:", "loai": "so", "dapAn": ["-12"]}], "kt": "ngoac", "goi1": "Nhiều lớp ngoặc: bỏ ngoặc tròn trước, ngoặc vuông sau.", "goi2": "Trước ngoặc tròn là dấu \"−\": −9 và −1 đều đổi dấu. Cộng trong ngoặc vuông rồi lấy 10 trừ đi số lớn hơn 10.", "giai": "10 − [12 − (−9 − 1)] = 10 − [12 + 9 + 1] = 10 − 22 = <b>−12<\/b>.", "hinh": null, "mau": "= 10 − [12 {0} 9 {1} 1]<br>= 10 − {2}<br>= {3}", "am": true}, {"id": "B2.8", "dang": "b2", "kieu": "fill", "de": "Bỏ dấu ngoặc rồi tính:<br>(38 − 29 + 43) − (43 + 38)", "o": [{"nhan": "ô 1:", "loai": "dau", "dapAn": ["-"]}, {"nhan": "ô 2:", "loai": "dau", "dapAn": ["-"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["-29"]}], "kt": "ngoac", "goi1": "Ngoặc có dấu \"+\" đằng trước: giữ nguyên dấu các số hạng. Ngoặc có dấu \"−\" đằng trước: đổi dấu <em>tất cả<\/em> các số hạng.", "goi2": "Ngoặc thứ hai: +43 và +38 đều đổi dấu. Nhóm 38 với −38, 43 với −43.", "giai": "(38 − 29 + 43) − (43 + 38) = 38 − 29 + 43 − 43 − 38 = (38 − 38) + (43 − 43) − 29 = <b>−29<\/b>.", "hinh": null, "mau": "= 38 − 29 + 43 {0} 43 {1} 38<br>= {2}", "am": true}, {"id": "B2.9", "dang": "b2", "kieu": "fill", "de": "Bỏ dấu ngoặc rồi tính:<br>271 − [(−43) + 271 − (−17)]", "o": [{"nhan": "ô 1:", "loai": "dau", "dapAn": ["+"]}, {"nhan": "ô 2:", "loai": "dau", "dapAn": ["+"]}, {"nhan": "ô 3:", "loai": "dau", "dapAn": ["-"]}, {"nhan": "ô 4:", "loai": "dau", "dapAn": ["-"]}, {"nhan": "ô 5:", "loai": "so", "dapAn": ["26"]}], "kt": "ngoac", "goi1": "Làm gọn trong ngoặc vuông trước: trừ đi (−17) là cộng hay trừ 17? Rồi mới bỏ ngoặc vuông.", "goi2": "Trước ngoặc vuông là dấu \"−\": ba số hạng −43; +271; +17 đều đổi dấu. Nhóm 271 − 271, còn lại 43 − 17.", "giai": "271 − [(−43) + 271 − (−17)]<br>= 271 − [−43 + 271 + 17]<br>= 271 + 43 − 271 − 17<br>= (271 − 271) + (43 − 17) = 0 + 26 = <b>26<\/b>.", "hinh": null, "mau": "= 271 − [−43 + 271 {0} 17]<br>= 271 {1} 43 {2} 271 {3} 17<br>= {4}", "am": true}, {"id": "B2.10", "dang": "b2", "kieu": "fill", "de": "Bỏ dấu ngoặc rồi tính:<br>−144 − [29 − (+144) − (+144)]", "o": [{"nhan": "ô 1:", "loai": "dau", "dapAn": ["-"]}, {"nhan": "ô 2:", "loai": "dau", "dapAn": ["+"]}, {"nhan": "ô 3:", "loai": "dau", "dapAn": ["+"]}, {"nhan": "ô 4:", "loai": "so", "dapAn": ["115"]}], "kt": "ngoac", "goi1": "Ngoặc có dấu \"+\" đằng trước: giữ nguyên dấu các số hạng. Ngoặc có dấu \"−\" đằng trước: đổi dấu <em>tất cả<\/em> các số hạng.", "goi2": "Đổi dấu cả ba số hạng 29; −144; −144. Nhóm −144 với một số 144; còn lại 144 − 29.", "giai": "−144 − [29 − (+144) − (+144)]<br>= −144 − [29 − 144 − 144]<br>= −144 − 29 + 144 + 144<br>= (−144 + 144) + (144 − 29) = 0 + 115 = <b>115<\/b>.", "hinh": null, "mau": "= −144 − [29 − 144 − 144]<br>= −144 {0} 29 {1} 144 {2} 144<br>= {3}", "am": true}, {"id": "B3.1", "dang": "b3", "kieu": "fill", "de": "Tìm số nguyên x, biết:<br>2x − 35 = 15", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["50"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["25"]}], "kt": "timx", "goi1": "2x là số bị trừ: số bị trừ = hiệu + số trừ.", "goi2": "2x = 15 + 35. Rồi thừa số chưa biết = tích : thừa số đã biết.", "giai": "2x − 35 = 15<br>2x = 15 + 35<br>2x = 50<br>x = 50 : 2<br>x = <b>25<\/b>.<br>Thử lại: 2 · 25 − 35 = 15.", "hinh": null, "mau": "2x = {0}<br>x = {1}", "am": true}, {"id": "B3.2", "dang": "b3", "kieu": "fill", "de": "Tìm số nguyên x, biết:<br>3x + 17 = 2", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["-15"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["-5"]}], "kt": "timx", "goi1": "3x là số hạng chưa biết: số hạng chưa biết = tổng − số hạng đã biết.", "goi2": "3x = 2 − 17: số bé trừ số lớn, kết quả là số âm. Rồi chia cho 3.", "giai": "3x + 17 = 2<br>3x = 2 − 17<br>3x = −15<br>x = −15 : 3<br>x = <b>−5<\/b>.<br>Thử lại: 3 · (−5) + 17 = −15 + 17 = 2.", "hinh": null, "mau": "3x = {0}<br>x = {1}", "am": true}, {"id": "B3.3", "dang": "b3", "kieu": "fill", "de": "Tìm số nguyên x, biết:<br>10 − 2(4 − 3x) = −4", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["14"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["7"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["-3"]}, {"nhan": "ô 4:", "loai": "so", "dapAn": ["-1"]}], "kt": "timx", "goi1": "Đi từ ngoài vào trong: coi 2(4 − 3x) là số trừ chưa biết. Số trừ = số bị trừ − hiệu.", "goi2": "Dòng 1: 10 − (−4). Dòng 2: chia cho 2. Dòng 3: 3x lại là số trừ, lấy 4 trừ đi kết quả dòng 2.", "giai": "10 − 2(4 − 3x) = −4<br>2(4 − 3x) = 10 − (−4)<br>2(4 − 3x) = 14<br>4 − 3x = 14 : 2<br>4 − 3x = 7<br>3x = 4 − 7<br>3x = −3<br>x = −3 : 3<br>x = <b>−1<\/b>.<br>Thử lại: 10 − 2 · (4 + 3) = 10 − 14 = −4.", "hinh": null, "mau": "2(4 − 3x) = {0}<br>4 − 3x = {1}<br>3x = {2}<br>x = {3}", "am": true}, {"id": "B3.4", "dang": "b3", "kieu": "xep", "de": "Tìm số nguyên x, biết:<br>−12 + 3(−x + 7) = −18<br><span class=\"chu-hinh\">Các bước giải bị xáo trộn. Em bấm các bước theo đúng thứ tự.<\/span>", "buoc": ["−x + 7 = −2", "3(−x + 7) = −18 − (−12)", "−x = −9", "−x + 7 = −6 : 3", "x = 9", "3(−x + 7) = −6", "−x = −2 − 7"], "dapAn": [1, 5, 3, 0, 6, 2, 4], "kt": "timx", "goi1": "Đi từ ngoài vào trong: tìm 3(−x + 7) trước, rồi −x + 7, rồi −x, cuối cùng là x.", "goi2": "Mỗi phép tính viết ra ở một dòng thì dòng sau là kết quả của nó. Hai số đối nhau: nếu −x = −9 thì x = 9.", "giai": "−12 + 3(−x + 7) = −18<br>3(−x + 7) = −18 − (−12)<br>3(−x + 7) = −6<br>−x + 7 = −6 : 3<br>−x + 7 = −2<br>−x = −2 − 7<br>−x = −9<br>x = <b>9<\/b>.<br>Thử lại: −12 + 3 · (−9 + 7) = −12 + 3 · (−2) = −18.", "hinh": null}, {"id": "B3.5", "dang": "b3", "kieu": "fill", "de": "Tìm số nguyên x, biết:<br>x · (x + 7) = 0<br><span class=\"chu-hinh\">Có hai số thoả mãn, viết số nào trước cũng được.<\/span>", "o": [{"nhan": "x =", "loai": "so", "dapAn": ["0"]}, {"nhan": "hoặc x =", "loai": "so", "dapAn": ["-7"]}], "kt": "timx", "goi1": "Một tích bằng 0 thì có ít nhất một thừa số bằng 0.", "goi2": "Hai thừa số là x và (x + 7). Cho từng thừa số bằng 0 rồi tìm x.", "giai": "x · (x + 7) = 0 khi x = 0 hoặc x + 7 = 0.<br>Nếu x + 7 = 0 thì x = 0 − 7 = −7.<br>Vậy x = <b>0<\/b> hoặc x = <b>−7<\/b>.", "hinh": null, "am": true, "hoanDoi": true}, {"id": "B3.6", "dang": "b3", "kieu": "fill", "de": "Tìm số nguyên x, biết:<br>(x + 12) · (x − 3) = 0<br><span class=\"chu-hinh\">Có hai số thoả mãn, viết số nào trước cũng được.<\/span>", "o": [{"nhan": "x =", "loai": "so", "dapAn": ["-12"]}, {"nhan": "hoặc x =", "loai": "so", "dapAn": ["3"]}], "kt": "timx", "goi1": "Một tích bằng 0 thì có ít nhất một thừa số bằng 0.", "goi2": "Giải riêng hai trường hợp: x + 12 = 0 và x − 3 = 0. Cẩn thận dấu của từng kết quả.", "giai": "(x + 12) · (x − 3) = 0 khi x + 12 = 0 hoặc x − 3 = 0.<br>x + 12 = 0 thì x = 0 − 12 = −12.<br>x − 3 = 0 thì x = 0 + 3 = 3.<br>Vậy x = <b>−12<\/b> hoặc x = <b>3<\/b>.", "hinh": null, "am": true, "hoanDoi": true}, {"id": "B4", "dang": "b4", "kieu": "fill", "de": "Chương trình Ủng hộ miền Trung năm 2022: Một chuyến hàng ủng hộ có 300 thùng mì tôm, 240 thùng nước ngọt và 420 lốc sữa. Các cô chú muốn chia thành các phần quà đều nhau về số lượng mì tôm, nước và sữa. Em hãy giúp các cô chú chia sao cho số lượng các phần quà là <b>nhiều nhất<\/b>. Khi đó mỗi phần quà có bao nhiêu thùng mì tôm, thùng nước ngọt, lốc sữa?", "o": [{"nhan": "Số phần quà nhiều nhất:", "loai": "so", "dapAn": ["60"], "donVi": "phần"}, {"nhan": "Mỗi phần có:", "loai": "so", "dapAn": ["5"], "donVi": "thùng mì tôm"}, {"nhan": "và", "loai": "so", "dapAn": ["4"], "donVi": "thùng nước ngọt"}, {"nhan": "và", "loai": "so", "dapAn": ["7"], "donVi": "lốc sữa"}], "kt": "ucbc", "goi1": "Số phần quà phải là ước của cả 300; 240 và 420. \"Nhiều nhất\" nên là ước chung <em>lớn nhất<\/em>.", "goi2": "300 = 2<sup>2<\/sup> · 3 · 5<sup>2<\/sup>; 240 = 2<sup>4<\/sup> · 3 · 5; 420 = 2<sup>2<\/sup> · 3 · 5 · 7. Chọn thừa số nguyên tố chung, mỗi thừa số lấy số mũ nhỏ nhất.", "giai": "Số phần quà là ước chung của 300; 240 và 420. Để số phần quà nhiều nhất thì đó là ƯCLN(300, 240, 420).<br>300 = 2<sup>2<\/sup> · 3 · 5<sup>2<\/sup>; &nbsp;240 = 2<sup>4<\/sup> · 3 · 5; &nbsp;420 = 2<sup>2<\/sup> · 3 · 5 · 7.<br>ƯCLN(300, 240, 420) = 2<sup>2<\/sup> · 3 · 5 = 60.<br>Vậy chia được nhiều nhất <b>60<\/b> phần quà. Mỗi phần có:<br>300 : 60 = <b>5<\/b> (thùng mì tôm); 240 : 60 = <b>4<\/b> (thùng nước ngọt); 420 : 60 = <b>7<\/b> (lốc sữa).", "hinh": null}, {"id": "B5", "dang": "b4", "kieu": "fill", "de": "Một trường THCS tổ chức cho học sinh đi trải nghiệm thực tế ở nhà máy thuỷ điện Hoà Bình. Sau khi học sinh đăng kí, ban tổ chức tính toán và thấy rằng nếu xếp mỗi xe 36 học sinh, 40 học sinh hay 45 học sinh đều vừa đủ. Tính số học sinh đi trải nghiệm, biết rằng số học sinh tham gia trong khoảng 1 000 đến 1 100 học sinh.", "o": [{"nhan": "BCNN(36, 40, 45) =", "loai": "so", "dapAn": ["360"]}, {"nhan": "Số học sinh:", "loai": "so", "dapAn": ["1080"], "donVi": "học sinh"}], "kt": "ucbc", "goi1": "Xếp 36, 40 hay 45 em mỗi xe đều vừa đủ nên số học sinh chia hết cho cả 36; 40 và 45, tức là bội chung của ba số đó.", "goi2": "36 = 2<sup>2<\/sup> · 3<sup>2<\/sup>; 40 = 2<sup>3<\/sup> · 5; 45 = 3<sup>2<\/sup> · 5. BCNN lấy mọi thừa số chung và riêng với số mũ <em>lớn nhất<\/em>. Sau đó nhân BCNN với 1; 2; 3; … để tìm bội nằm giữa 1 000 và 1 100.", "giai": "Gọi số học sinh là x thì x ⋮ 36, x ⋮ 40, x ⋮ 45 nên x là bội chung của 36; 40; 45.<br>36 = 2<sup>2<\/sup> · 3<sup>2<\/sup>; &nbsp;40 = 2<sup>3<\/sup> · 5; &nbsp;45 = 3<sup>2<\/sup> · 5.<br>BCNN(36, 40, 45) = 2<sup>3<\/sup> · 3<sup>2<\/sup> · 5 = <b>360<\/b>.<br>BC(36, 40, 45) = {0; 360; 720; 1 080; 1 440; …}.<br>Vì x trong khoảng 1 000 đến 1 100 nên x = <b>1 080<\/b>.<br>Vậy có 1 080 học sinh đi trải nghiệm.", "hinh": null}, {"id": "B6a", "dang": "b4", "kieu": "fill", "de": "Một bác nông dân có mảnh đất hình bình hành có đáy 24 m, chiều cao 15 m (như hình vẽ). Biết chi phí trồng mỗi mét vuông hoa là 50 000 đồng, hãy tính tổng chi phí bác nông dân cần chi trả.", "o": [{"nhan": "Diện tích mảnh đất:", "loai": "so", "dapAn": ["360"], "donVi": "m²"}, {"nhan": "Tổng chi phí:", "loai": "so", "dapAn": ["18000000"], "donVi": "đồng"}], "kt": "chuvi", "goi1": "Tính diện tích hình bình hành trước (S = ah), rồi nhân với chi phí của mỗi mét vuông.", "goi2": "S = 24 · 15. Sau đó lấy số mét vuông nhân với 50 000; đếm kĩ số chữ số 0.", "giai": "Diện tích mảnh đất hình bình hành: 24 · 15 = <b>360<\/b> (m²).<br>Tổng chi phí trồng hoa: 360 · 50 000 = <b>18 000 000<\/b> (đồng).", "hinh": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 200\" width=\"340\" height=\"200\" role=\"img\" aria-label=\"Mảnh đất hình bình hành có đáy 24 m, chiều cao 15 m\"><rect width=\"340\" height=\"200\" fill=\"#fff\"/><polygon points=\"50,150 250,150 300,45 100,45\" fill=\"#eaf4ff\" stroke=\"#000\" stroke-width=\"2\"/><line x1=\"100\" y1=\"45\" x2=\"100\" y2=\"150\" stroke=\"#000\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/><polyline points=\"100,138 112,138 112,150\" fill=\"none\" stroke=\"#000\" stroke-width=\"1.5\"/><text x=\"150\" y=\"174\" font-family=\"Arial, sans-serif\" font-size=\"16\" text-anchor=\"middle\">24 m<\/text><text x=\"110\" y=\"104\" font-family=\"Arial, sans-serif\" font-size=\"16\" text-anchor=\"start\">15 m<\/text><\/svg>"}, {"id": "B6b", "dang": "b4", "kieu": "fill", "de": "Một căn phòng hình chữ nhật có chiều dài 27 m và chiều rộng 9 m. Người ta dùng các viên gạch hình vuông có cạnh 45 cm để lát kín nền nhà (coi mạch vữa không đáng kể). Cần bao nhiêu viên gạch?", "o": [{"nhan": "Số viên xếp dọc chiều dài:", "loai": "so", "dapAn": ["60"], "donVi": "viên"}, {"nhan": "Số viên xếp dọc chiều rộng:", "loai": "so", "dapAn": ["20"], "donVi": "viên"}, {"nhan": "Tổng số viên gạch:", "loai": "so", "dapAn": ["1200"], "donVi": "viên"}], "kt": "chuvi", "goi1": "Đổi về cùng đơn vị trước: 27 m và 9 m bằng bao nhiêu xăng-ti-mét?", "goi2": "27 m = 2 700 cm; 9 m = 900 cm. Mỗi viên dài 45 cm: lấy 2 700 : 45 và 900 : 45, rồi nhân hai kết quả.", "giai": "Đổi 27 m = 2 700 cm; 9 m = 900 cm.<br>Số viên gạch xếp dọc chiều dài: 2 700 : 45 = <b>60<\/b> (viên).<br>Số viên gạch xếp dọc chiều rộng: 900 : 45 = <b>20<\/b> (viên).<br>Số viên gạch cần dùng: 60 · 20 = <b>1 200<\/b> (viên).<br><em>Cách khác (tính theo diện tích):<\/em> nền nhà 2 700 · 900 = 2 430 000 (cm²); một viên gạch 45 · 45 = 2 025 (cm²); số viên: 2 430 000 : 2 025 = 1 200 (viên).", "hinh": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 194\" width=\"340\" height=\"194\" role=\"img\" aria-label=\"Nền phòng hình chữ nhật 27 m và 9 m; một viên gạch hình vuông cạnh 45 cm\"><rect width=\"340\" height=\"194\" fill=\"#fff\"/><rect x=\"53\" y=\"34\" width=\"250\" height=\"84\" fill=\"#eaf4ff\" stroke=\"#000\" stroke-width=\"2\"/><text x=\"178.0\" y=\"24\" font-family=\"Arial, sans-serif\" font-size=\"16\" text-anchor=\"middle\">27 m<\/text><text x=\"45\" y=\"81.0\" font-family=\"Arial, sans-serif\" font-size=\"16\" text-anchor=\"end\">9 m<\/text><rect x=\"53\" y=\"142\" width=\"26\" height=\"26\" fill=\"#ffe3b3\" stroke=\"#000\" stroke-width=\"2\"/><text x=\"89\" y=\"161\" font-family=\"Arial, sans-serif\" font-size=\"15\" text-anchor=\"start\">viên gạch cạnh 45 cm<\/text><\/svg>"}, {"id": "T1", "dang": "t", "kieu": "mc", "de": "Viết kết quả phép tính 3<sup>2<\/sup> · 3<sup>4<\/sup> dưới dạng một luỹ thừa:", "options": ["3<sup>8<\/sup>", "9<sup>6<\/sup>", "3<sup>6<\/sup>", "6<sup>6<\/sup>"], "dapAn": "C", "kt": "luythua", "goi1": "Khi nhân hai luỹ thừa cùng cơ số, ta giữ nguyên cơ số và cộng các số mũ.", "goi2": "Cơ số vẫn là 3. Số mũ mới là 2 + 4, không phải 2 · 4.", "giai": "3<sup>2<\/sup> · 3<sup>4<\/sup> = 3<sup>2 + 4<\/sup> = 3<sup>6<\/sup>. Đáp án <b>C<\/b>.<br>3<sup>8<\/sup> là lỗi nhân số mũ; 9<sup>6<\/sup> là lỗi nhân cả cơ số; 6<sup>6<\/sup> là lỗi cộng cả cơ số.", "hinh": null}, {"id": "T2", "dang": "t", "kieu": "fill", "de": "Tìm chữ số x để số <span class=\"ov\">43x<\/span> chia hết cho cả 3 và 5.", "o": [{"nhan": "x =", "loai": "so", "dapAn": ["5"]}], "kt": "dauhieu", "goi1": "Chia hết cho 5 thì chữ số tận cùng là 0 hoặc 5. Chia hết cho 3 thì tổng các chữ số chia hết cho 3.", "goi2": "Thử hai trường hợp x = 0 và x = 5: tổng 4 + 3 + x bằng bao nhiêu, có chia hết cho 3 không?", "giai": "<span class=\"ov\">43x<\/span> chia hết cho 5 nên x = 0 hoặc x = 5.<br>x = 0: tổng các chữ số là 7, không chia hết cho 3.<br>x = 5: tổng các chữ số là 12, chia hết cho 3.<br>Vậy x = <b>5<\/b> (435 = 3 · 145 = 5 · 87).", "hinh": null}, {"id": "T3", "dang": "t", "kieu": "fill", "de": "Buổi sáng nhiệt độ ở một đỉnh núi là −3°C, đến trưa nhiệt độ <b>đạt<\/b> 7°C. Hỏi từ sáng đến trưa nhiệt độ đã tăng thêm bao nhiêu độ C?", "o": [{"nhan": "Tăng thêm:", "loai": "so", "dapAn": ["10"], "donVi": "°C"}], "kt": "congtru", "goi1": "So với Câu I.16: ở đó biết độ tăng, hỏi nhiệt độ lúc trưa; ở đây biết cả hai nhiệt độ, hỏi độ tăng.", "goi2": "Độ tăng = nhiệt độ lúc sau − nhiệt độ lúc đầu = 7 − (−3).", "giai": "Nhiệt độ đã tăng thêm: 7 − (−3) = 7 + 3 = <b>10<\/b> (°C).<br>Khi đọc đề, phân biệt \"tăng <em>thêm<\/em> 7°C\" với \"tăng <em>đến<\/em> 7°C\".", "hinh": null, "am": true}, {"id": "T4", "dang": "t", "kieu": "fill", "de": "Tính: (−8) − (−15).", "o": [{"nhan": "Kết quả:", "loai": "so", "dapAn": ["7"]}], "kt": "congtru", "goi1": "Muốn trừ số nguyên a cho số nguyên b, ta cộng a với số đối của b.", "goi2": "Số đối của −15 là 15. Vậy cần tính (−8) + 15.", "giai": "(−8) − (−15) = (−8) + 15 = <b>7<\/b>.", "hinh": null, "am": true}, {"id": "T5", "dang": "t", "kieu": "fill", "de": "Tính: 48 : (−6) · 2.", "o": [{"nhan": "Kết quả:", "loai": "so", "dapAn": ["-16"]}], "kt": "nhanchia", "goi1": "Chỉ có nhân và chia thì làm lần lượt từ trái sang phải.", "goi2": "48 : (−6) = −8. Nhân tiếp với 2. Đừng tính (−6) · 2 trước.", "giai": "48 : (−6) · 2 = (−8) · 2 = <b>−16<\/b>.<br>Lỗi hay gặp: tính (−6) · 2 = −12 trước rồi lấy 48 : (−12) = −4.", "hinh": null, "am": true}, {"id": "T6", "dang": "t", "kieu": "mc", "de": "Bạn Bình làm bài như sau:<br>20 − (12 − 30 + 5)<br>= 20 − 12 − 30 + 5 &nbsp;(dòng 1)<br>= 8 − 30 + 5 &nbsp;(dòng 2)<br>= −17 &nbsp;(dòng 3)<br>Bạn Bình làm sai bắt đầu từ dòng nào?", "options": ["Dòng 1", "Dòng 2", "Dòng 3", "Không sai dòng nào"], "dapAn": "A", "kt": "ngoac", "goi1": "Soát từng dòng. Dòng 1 là bước bỏ dấu ngoặc có dấu \"−\" đằng trước.", "goi2": "Trong ngoặc có ba số hạng: 12; −30; +5. Bạn Bình đã đổi dấu đủ cả ba chưa?", "giai": "Bạn Bình chỉ đổi dấu số 12 mà quên đổi dấu −30 và +5: sai từ <b>dòng 1<\/b>. Đáp án <b>A<\/b>.<br>Làm đúng: 20 − 12 + 30 − 5 = 8 + 30 − 5 = 33. Thử lại: 12 − 30 + 5 = −13 và 20 − (−13) = 33.", "hinh": null}, {"id": "T7", "dang": "t", "kieu": "fill", "de": "Tính hợp lí:<br>(−25) · 63 + (−25) · 38 − (−25)", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["1"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["100"]}, {"nhan": "ô 3:", "loai": "so", "dapAn": ["-2500"]}], "kt": "nhanchia", "goi1": "Thừa số chung là −25. Số hạng cuối (−25) = (−25) · 1.", "goi2": "63 + 38 = 101, trừ đi 1 được số tròn trăm.", "giai": "(−25) · 63 + (−25) · 38 − (−25) = (−25) · (63 + 38 − 1) = (−25) · 100 = <b>−2 500<\/b>.", "hinh": null, "mau": "= (−25) · (63 + 38 − {0})<br>= (−25) · {1}<br>= {2}", "am": true}, {"id": "T8", "dang": "t", "kieu": "fill", "de": "Tìm số nguyên x, biết:<br>−3x − 5 = 16", "o": [{"nhan": "ô 1:", "loai": "so", "dapAn": ["21"]}, {"nhan": "ô 2:", "loai": "so", "dapAn": ["-7"]}], "kt": "timx", "goi1": "−3x là số bị trừ: số bị trừ = hiệu + số trừ.", "goi2": "−3x = 16 + 5. Sau đó chia cho −3 (giữ đúng dấu của số chia).", "giai": "−3x − 5 = 16<br>−3x = 16 + 5<br>−3x = 21<br>x = 21 : (−3)<br>x = <b>−7<\/b>.<br>Thử lại: −3 · (−7) − 5 = 21 − 5 = 16.", "hinh": null, "mau": "−3x = {0}<br>x = {1}", "am": true}, {"id": "T9", "dang": "t", "kieu": "mc", "de": "Bạn Lan cứ 8 ngày trực nhật một lần, bạn Minh cứ 12 ngày trực nhật một lần. Hôm nay hai bạn cùng trực nhật. Hỏi sau ít nhất bao nhiêu ngày nữa hai bạn lại cùng trực nhật?", "options": ["4 ngày", "20 ngày", "24 ngày", "96 ngày"], "dapAn": "C", "kt": "ucbc", "goi1": "\"Cùng lặp lại, gặp nhau sớm nhất\" là dấu hiệu của bài toán BCNN; \"chia đều, nhiều nhất\" là dấu hiệu của bài toán ƯCLN.", "goi2": "Số ngày cần tìm là BCNN(8, 12). 8 = 2<sup>3<\/sup>; 12 = 2<sup>2<\/sup> · 3.", "giai": "Số ngày là số nhỏ nhất khác 0 chia hết cho cả 8 và 12, tức là BCNN(8, 12) = 2<sup>3<\/sup> · 3 = 24. Đáp án <b>C<\/b>.<br>4 là ƯCLN(8, 12); 96 = 8 · 12 cũng là bội chung nhưng không phải nhỏ nhất.", "hinh": null}, {"id": "T10", "dang": "t", "kieu": "fill", "de": "Lớp 6A có 18 bạn nam và 24 bạn nữ. Cô giáo muốn chia lớp thành các tổ sao cho số bạn nam ở các tổ bằng nhau và số bạn nữ ở các tổ bằng nhau. Có thể chia được nhiều nhất bao nhiêu tổ? Khi đó mỗi tổ có bao nhiêu bạn?", "o": [{"nhan": "Số tổ nhiều nhất:", "loai": "so", "dapAn": ["6"], "donVi": "tổ"}, {"nhan": "Mỗi tổ có:", "loai": "so", "dapAn": ["7"], "donVi": "bạn"}], "kt": "ucbc", "goi1": "Số tổ là ước chung của 18 và 24; \"nhiều nhất\" nên là ƯCLN.", "goi2": "18 = 2 · 3<sup>2<\/sup>; 24 = 2<sup>3<\/sup> · 3. Có số tổ rồi, tính số nam và số nữ của mỗi tổ rồi cộng lại.", "giai": "Số tổ nhiều nhất là ƯCLN(18, 24) = 2 · 3 = <b>6<\/b>.<br>Mỗi tổ có 18 : 6 = 3 (bạn nam) và 24 : 6 = 4 (bạn nữ), tất cả 3 + 4 = <b>7<\/b> (bạn).", "hinh": null}, {"id": "T11", "dang": "t", "kieu": "fill", "de": "Một bồn hoa hình thoi có độ dài hai đường chéo là 14 m và 10 m. Mỗi mét vuông trồng 5 cây hoa. Cần bao nhiêu cây hoa để trồng kín bồn?", "o": [{"nhan": "Diện tích bồn hoa:", "loai": "so", "dapAn": ["70"], "donVi": "m²"}, {"nhan": "Số cây hoa:", "loai": "so", "dapAn": ["350"], "donVi": "cây"}], "kt": "chuvi", "goi1": "Diện tích hình thoi bằng nửa tích hai đường chéo.", "goi2": "14 · 10 : 2 rồi mới nhân với số cây trên mỗi mét vuông.", "giai": "Diện tích bồn hoa: 14 · 10 : 2 = <b>70<\/b> (m²).<br>Số cây hoa cần: 70 · 5 = <b>350<\/b> (cây).", "hinh": null}, {"id": "T12", "dang": "t", "kieu": "fill", "de": "Nền một lớp học hình chữ nhật có chiều dài 8 m, chiều rộng 6 m được lát kín bằng các viên gạch hình vuông cạnh 50 cm (coi mạch vữa không đáng kể). Cần bao nhiêu viên gạch?", "o": [{"nhan": "Số viên gạch:", "loai": "so", "dapAn": ["192"], "donVi": "viên"}], "kt": "chuvi", "goi1": "Chiều dài, chiều rộng và cạnh viên gạch phải cùng một đơn vị đo.", "goi2": "8 m = 800 cm; 6 m = 600 cm. Tính số viên theo mỗi chiều rồi nhân lại.", "giai": "Đổi 8 m = 800 cm; 6 m = 600 cm.<br>Dọc chiều dài: 800 : 50 = 16 (viên); dọc chiều rộng: 600 : 50 = 12 (viên).<br>Số viên gạch cần: 16 · 12 = <b>192<\/b> (viên).", "hinh": null}, {"id": "T13", "dang": "t", "kieu": "ds", "de": "Xét tính đúng, sai của các khẳng định sau về tính đối xứng:", "y": [{"de": "Hình lục giác đều có 6 trục đối xứng.", "dung": true}, {"de": "Mỗi đường chéo của hình chữ nhật (có chiều dài khác chiều rộng) là một trục đối xứng của nó.", "dung": false}, {"de": "Hình thang cân có hai đáy không bằng nhau thì có trục đối xứng nhưng không có tâm đối xứng.", "dung": true}, {"de": "Mỗi đường thẳng đi qua tâm là một trục đối xứng của hình tròn.", "dung": true}], "kt": "doixung", "goi1": "Trục đối xứng: gấp chồng khít. Tâm đối xứng: quay nửa vòng trùng hình cũ.", "goi2": "b) Lấy một tờ giấy hình chữ nhật, gấp thử theo đường chéo: hai nửa có chồng khít không?", "giai": "a) <b>Đúng<\/b>: 3 trục là đường thẳng chứa đường chéo chính, 3 trục đi qua trung điểm hai cạnh đối diện.<br>b) <b>Sai<\/b>: gấp theo đường chéo, hai nửa không chồng khít. Trục đối xứng của hình chữ nhật là đường thẳng đi qua trung điểm hai cạnh đối diện.<br>c) <b>Đúng<\/b>: trục đi qua trung điểm hai đáy; quay nửa vòng thì đáy lớn và đáy nhỏ đổi chỗ, không trùng hình cũ.<br>d) <b>Đúng<\/b>: hình tròn có vô số trục đối xứng.", "hinh": null}, {"id": "T14", "dang": "t", "kieu": "mc", "de": "Trong các chữ cái in hoa dưới đây, chữ cái nào có tâm đối xứng nhưng <b>không<\/b> có trục đối xứng?", "options": ["Chữ A", "Chữ H", "Chữ N", "Chữ M"], "dapAn": "C", "kt": "doixung", "goi1": "Quay chữ cái nửa vòng để kiểm tra tâm đối xứng; gấp đôi chữ cái để kiểm tra trục đối xứng.", "goi2": "Lộn ngược tờ giấy: chữ nào vẫn đọc được như cũ? Trong các chữ đó, chữ nào không gấp đôi chồng khít được?", "giai": "Quay nửa vòng: H và N trùng với chính nó; A và M thì không. Chữ H có trục đối xứng (cả dọc và ngang), còn chữ N không có trục đối xứng. Đáp án <b>C<\/b>.", "hinh": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 110\" width=\"340\" height=\"110\" role=\"img\" aria-label=\"Bốn chữ cái in hoa A, H, N, M\"><rect width=\"340\" height=\"110\" fill=\"#fff\"/><text x=\"50\" y=\"78\" font-family=\"Arial, sans-serif\" font-size=\"64\" text-anchor=\"middle\" font-weight=\"bold\">A<\/text><text x=\"130\" y=\"78\" font-family=\"Arial, sans-serif\" font-size=\"64\" text-anchor=\"middle\" font-weight=\"bold\">H<\/text><text x=\"210\" y=\"78\" font-family=\"Arial, sans-serif\" font-size=\"64\" text-anchor=\"middle\" font-weight=\"bold\">N<\/text><text x=\"290\" y=\"78\" font-family=\"Arial, sans-serif\" font-size=\"64\" text-anchor=\"middle\" font-weight=\"bold\">M<\/text><\/svg>"}], "dang": [{"key": "p1", "ten": "Phần I – Trắc nghiệm nhiều lựa chọn", "lenh": "Chọn một phương án đúng rồi bấm Kiểm tra."}, {"key": "p2", "ten": "Phần II – Trắc nghiệm đúng – sai", "lenh": "Với mỗi ý a), b), c), d) chọn Đúng hoặc Sai, rồi bấm Kiểm tra. Ý sai được tô đỏ để em chọn lại."}, {"key": "p3", "ten": "Phần III – Trả lời ngắn", "lenh": "Làm ra nháp, nhập đáp số vào ô rồi bấm Kiểm tra. Số âm: gõ dấu trừ ở trước, hoặc bấm nút Đổi dấu."}, {"key": "b1", "ten": "Tự luận – Bài 1: Tính hợp lí", "lenh": "Điền số vào từng ô trống để hoàn thành bài giải. Chép lại cả bài vào vở để quen cách trình bày."}, {"key": "b2", "ten": "Tự luận – Bài 2: Bỏ dấu ngoặc rồi tính", "lenh": "Ô tròn là ô dấu: bấm vào để chọn + hoặc −, bấm lần nữa để đổi. Ô chữ nhật: điền số."}, {"key": "b3", "ten": "Tự luận – Bài 3: Tìm x", "lenh": "Điền kết quả của từng bước. Tìm được x rồi nhớ thay vào đề để thử lại."}, {"key": "b4", "ten": "Tự luận – Bài 4, 5, 6: Bài toán thực tế", "lenh": "Làm ra nháp, rồi nhập kết quả từng bước (chỉ cần ghi số, không cần đơn vị)."}, {"key": "t", "ten": "Luyện thêm – Các dạng hay nhầm", "lenh": "Câu tương tự soạn thêm ngoài đề cương, nhắm vào những lỗi hay gặp nhất."}], "ktTitle": {"luythua": "Luỹ thừa với số mũ tự nhiên (Bài 6)", "thutu": "Thứ tự thực hiện các phép tính (Bài 7)", "chiahet": "Quan hệ chia hết, ước và bội, tính chất chia hết của tổng (Bài 8)", "dauhieu": "Dấu hiệu chia hết cho 2; 5; 9; 3 (Bài 9)", "nguyento": "Số nguyên tố, hợp số, phân tích ra thừa số nguyên tố (Bài 10)", "ucbc": "Ước chung lớn nhất và bội chung nhỏ nhất (Bài 11, 12)", "songuyen": "Số nguyên: số đối và thứ tự (Bài 13)", "congtru": "Cộng, trừ số nguyên (Bài 14)", "ngoac": "Quy tắc dấu ngoặc (Bài 15)", "nhanchia": "Nhân, chia số nguyên (Bài 16, 17)", "timx": "Tìm số nguyên x (Bài 14, 16, 17)", "hinhdeu": "Tam giác đều, hình vuông, lục giác đều (Bài 18)", "tugiac": "Hình chữ nhật, hình thoi, hình bình hành, hình thang cân (Bài 19)", "chuvi": "Chu vi và diện tích (Bài 20)", "doixung": "Trục đối xứng, tâm đối xứng (Bài 21, 22)"}};
+const CAU = DATA.cau, DANG = DATA.dang;
+const DANGMAP = {}; DANG.forEach(d => DANGMAP[d.key] = d);
+const N = CAU.length;
+const KHOA = 'toan6-on-ck1-dong-hai-luyen-tap-v1';
+
+// ---------- trạng thái ----------
+let st = {cur: 0, log: {}, xong: false};
+function luu(){ try{ localStorage.setItem(KHOA, JSON.stringify(st)); }catch(e){} }
+function nap(){ try{ const s = JSON.parse(localStorage.getItem(KHOA)); if(s && s.log){ st = Object.assign(st, s); if(st.vong && !(Array.isArray(st.vong.ds) && st.vong.vt >= 0 && st.vong.vt < st.vong.ds.length)) st.vong = null; if(st.cur >= N || st.cur < 0) st.cur = 0; } }catch(e){} }
+nap();
+
+// ---------- tiện ích ----------
+const $ = s => document.querySelector(s);
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+const SUP = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9'};
+// số nguyên: nhận mọi kiểu dấu trừ, bỏ khoảng trắng, ngoặc bao ngoài, đơn vị, dấu ngăn nghìn; số thập phân -> không đọc được
+function chuanSo(s){
+  s = String(s).toLowerCase().replace(/[\s\u00a0]/g, '').replace(/[\u2212\u2013\u2014\u2010\u2011]/g, '-');
+  s = s.replace(/^[xsbc]=/, '');
+  s = s.replace(/(đồng|dong|đ|viên|vien|phần|phan|họcsinh|hocsinh|hs|cây|cay|tổ|bạn|°c|độc|độ|m²|m2|cm²|cm2|cm|m)$/u, '');
+  s = s.replace(/^\((.*)\)$/, '$1');
+  if(/[.,]/.test(s)){ if(!/^[+-]?\d{1,3}([.,]\d{3})+$/.test(s)) return null; s = s.replace(/[.,]/g, ''); }
+  const m = /^([+-]?)0*(\d+)$/.exec(s);
+  if(!m) return null;
+  return (m[1] === '-' && m[2] !== '0' ? '-' : '') + m[2];
+}
+function chuanDau(s){ s = String(s).trim().replace(/[\u2212\u2013\u2014]/g, '-'); return s === '+' || s === '-' ? s : null; }
+// phân tích ra thừa số nguyên tố: trả về {p: k}
+function chuanPtnt(s){
+  s = String(s).toLowerCase().replace(/[\s\u00a0]/g, '');
+  s = s.replace(/^\d+=/, '');
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, ch => '^' + SUP[ch]);
+  s = s.replace(/[·×*x]/g, '.').replace(/\*\*/g, '^');
+  if(!s) return null;
+  const out = {};
+  for(const tok of s.split('.')){
+    const m = /^(\d+)(?:\^(\d+))?$/.exec(tok);
+    if(!m) return null;
+    const p = String(+m[1]), k = m[2] === undefined ? 1 : +m[2];
+    if(+p < 2 || k < 1) return null;
+    out[p] = (out[p] || 0) + k;
+  }
+  return out;
+}
+function dungO(o, v){
+  if(o.loai === 'ptnt'){
+    const a = chuanPtnt(v); if(!a) return false;
+    const b = o.tsnt; const ka = Object.keys(a), kb = Object.keys(b);
+    return ka.length === kb.length && ka.every(p => a[p] === b[p]);
+  }
+  if(o.loai === 'dau') return chuanDau(v) === o.dapAn[0];
+  if(o.loai === 'so'){ const a = chuanSo(v); return a !== null && o.dapAn.some(d => chuanSo(d) === a); }
+  const a = String(v).trim().toLowerCase(); return o.dapAn.some(d => String(d).trim().toLowerCase() === a);
+}
+function ktCard(key){ const el = document.getElementById('kt-' + key); return el ? el.outerHTML.replace(/id="kt-[^"]+"/, '') : ''; }
+function dinhDangSo(s){ // 7680000 -> 7 680 000
+  return String(s).replace('-', '−').replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+
+// ---------- màn kiến thức ----------
+function setupKT(){
+  const nut = $('#nutBatDau');
+  const mo = () => { nut.disabled = false; $('#goiCuon').textContent = 'Em đã đọc hết phần kiến thức. Bấm nút để bắt đầu!'; };
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver(es => { es.forEach(e => { if(e.isIntersecting){ mo(); io.disconnect(); } }); }, {threshold: 0.01});
+    io.observe($('#kt-end'));
+  } else { mo(); }
+  const daLam = Object.values(st.log).filter(l => l.ok).length;
+  if(daLam > 0){
+    const p = $('#ktTiepTuc'); p.style.display = 'block';
+    p.textContent = st.vong ? `Em đang ${st.vong.loai === 'chua' ? 'làm' : 'làm lại'} ${st.vong.ds.length} câu ${st.vong.loai === 'chua' ? 'chưa làm' : 'sai'} (tới câu thứ ${st.vong.vt + 1}). Bấm bắt đầu để tiếp tục.` : st.xong ? `Lần trước em đã hoàn thành cả ${N} câu. Bấm bắt đầu để xem lại tổng kết hoặc làm lại.` :
+      `Lần trước em đã làm ${daLam}/${N} câu. Bấm bắt đầu để tiếp tục từ câu ${CAU[st.cur].id}.`;
+  }
+  nut.onclick = () => { if(st.xong){ hienKet(); } else { hienMan('manLT'); render(); } };
+}
+function hienMan(id){ document.querySelectorAll('.man').forEach(m => m.classList.remove('hien')); $('#' + id).classList.add('hien'); window.scrollTo(0,0); }
+
+// ---------- luyện tập ----------
+let tam = {};
+function logCua(id){ if(!st.log[id]) st.log[id] = {tries: 0, wrong: [], ok: false}; return st.log[id]; }
+
+function render(){
+  if(st.vong) st.cur = st.vong.ds[st.vong.vt];
+  const c = CAU[st.cur], d = DANGMAP[c.dang];
+  const soDang = DANG.findIndex(x => x.key === c.dang) + 1;
+  $('#tdCau').textContent = `Câu ${c.id} · ${st.cur + 1}/${N}`;
+  $('#tdMuc').textContent = c.kieu === 'mc' ? 'Nhiều lựa chọn' : c.kieu === 'ds' ? 'Đúng – Sai' : c.kieu === 'fill' ? (c.mau ? 'Điền vào bài giải' : 'Nhập đáp số') : c.kieu === 'xep' ? 'Sắp xếp bước' : 'Tự đối chiếu';
+  $('#tdThanh').style.width = (100 * st.cur / N).toFixed(1) + '%';
+  const trongDang = CAU.filter(x => x.dang === c.dang);
+  const idx = trongDang.findIndex(x => x.id === c.id) + 1;
+  $('#tdDang').textContent = `${d.ten} · câu ${idx}/${trongDang.length} của phần`;
+  $('#dangTieu').innerHTML = `<h2>${esc(d.ten)}</h2><div class="vi">${esc(d.lenh)}</div>`;
+  if(st.vong){
+    const lsu = (logCua(c.id).lichSu || []).slice(-1)[0];
+    $('#tdCau').textContent = `${st.vong.loai === 'chua' ? '📝 Câu chưa làm' : '🔁 Làm lại câu sai'} ${st.vong.vt + 1}/${st.vong.ds.length} · Câu ${c.id}`;
+    $('#tdThanh').style.width = (100 * st.vong.vt / st.vong.ds.length).toFixed(1) + '%';
+    $('#dangTieu').insertAdjacentHTML('afterbegin', st.vong.loai === 'chua'
+      ? `<div class="vong-lai chua">📝 <strong>Vòng làm các câu chưa làm.</strong> Còn ${st.vong.ds.length - st.vong.vt} câu (kể cả câu này) – làm xong là em hoàn thành cả bài!</div>`
+      : `<div class="vong-lai">🔁 <strong>Vòng làm lại câu sai lần ${st.vong.lan}.</strong> Lần trước em trả lời sai câu này ${lsu && lsu.wrong ? lsu.wrong.length : ''} lần – lần này nghĩ kĩ để đúng ngay nhé!</div>`);
+  }
+  tam = {};
+  const box = $('#cau');
+  let h = `<div class="de">${c.de}</div>`;
+  if(c.hinh) h += `<figure class="hinh">${c.hinh}</figure>`;
+  if(c.kieu === 'mc'){
+    h += `<div class="lua">` + c.options.map((o, i) => `<button type="button" data-i="${i}"><b>${String.fromCharCode(65 + i)}.</b> ${o}</button>`).join('') + `</div>`;
+  } else if(c.kieu === 'ds'){
+    h += `<div class="ds">` + c.y.map((y, i) => `<div class="ds-hang" data-y="${i}"><div class="y"><b>${'abcd'[i]})</b> ${y.de}</div><div class="nut"><button type="button" data-v="1">Đúng</button><button type="button" data-v="0">Sai</button></div></div>`).join('') + `</div>`;
+  } else if(c.kieu === 'fill'){
+    if(c.mau) h += `<div class="mau">${c.mau.replace(/\{(\d+)\}/g, (_, i) => c.o[i].loai === 'dau'
+      ? `<input class="o o-dau" id="o${i}" data-i="${i}" aria-label="Ô dấu thứ ${+i + 1}" autocomplete="off" inputmode="none" placeholder="?">`
+      : `<input class="o" id="o${i}" data-i="${i}" aria-label="Ô số thứ ${+i + 1}" autocomplete="off" inputmode="numeric" placeholder="…">`)}</div>`;
+    else h += c.o.map((o, i) => `<div class="o-hang"><label for="o${i}">${o.nhan}</label><input class="o" id="o${i}" data-i="${i}" autocomplete="off" inputmode="${o.loai === 'so' ? 'numeric' : 'text'}" spellcheck="false" placeholder="${o.loai === 'ptnt' ? 'ví dụ 2^3.5.13' : '…'}">${o.donVi ? `<span class="dv">${o.donVi}</span>` : ''}</div>`).join('');
+    if(c.am) h += `<button type="button" class="doi-dau" id="nutDoiDau">± Đổi dấu số ở ô đang chọn</button>`;
+  } else if(c.kieu === 'xep'){
+    h += `<div class="xep-ra" id="xepRa"></div><div class="xep-vao" id="xepVao">` + c.buoc.map((b, i) => `<button type="button" class="buoc" data-i="${i}"><b>${String.fromCharCode(65 + i)}.</b>${b}</button>`).join('') + `</div><div class="hang"><button class="xam" type="button" id="nutBoCuoi">← Bỏ bước cuối</button></div>`;
+  } else if(c.kieu === 'doichieu'){
+    h += `<p style="color:var(--muted);margin:.2rem 0 .6rem">Bài này máy không chấm được. Em làm ra nháp cho xong, rồi bấm nút để xem lời giải mẫu và tự đánh giá bài của mình.</p>`;
+  }
+  if(c.kieu === 'doichieu') h += `<div class="hang"><button type="button" id="nutXong">Tôi đã làm xong →</button><button type="button" class="phu" id="nutGoiDC">Xin gợi ý</button></div>`;
+  else h += `<div class="hang"><button type="button" id="nutKiem">Kiểm tra</button></div>`;
+  h += `<div class="phan-hoi" id="phanHoi"></div>`;
+  box.innerHTML = h;
+  gan(c);
+  const lg = logCua(c.id);
+  if(lg.tries > 0 && !lg.ok && c.kieu !== 'doichieu'){ $('#phanHoi').insertAdjacentHTML('afterend', `<div class="so-lan">Câu này em đã thử ${lg.tries} lần.</div>`); }
+}
+
+function gan(c){
+  const box = $('#cau');
+  if(c.kieu === 'mc'){
+    box.querySelectorAll('.lua button').forEach(b => b.onclick = () => {
+      box.querySelectorAll('.lua button').forEach(x => x.classList.remove('chon'));
+      b.classList.add('chon'); tam.chon = +b.dataset.i;
+    });
+  } else if(c.kieu === 'ds'){
+    tam.ds = [null, null, null, null];
+    box.querySelectorAll('.ds-hang').forEach(hang => {
+      const i = +hang.dataset.y;
+      hang.querySelectorAll('button').forEach(b => b.onclick = () => {
+        if(hang.classList.contains('dung')) return;
+        hang.querySelectorAll('button').forEach(x => x.classList.remove('chon'));
+        b.classList.add('chon'); tam.ds[i] = b.dataset.v === '1'; hang.classList.remove('sai');
+      });
+    });
+  } else if(c.kieu === 'xep'){
+    tam.seq = []; tam.chac = 0;
+    tam.ve = () => {
+      $('#xepRa').innerHTML = tam.seq.map((i, k) => `<button type="button" class="buoc${k < tam.chac ? ' dung' : ''}" data-k="${k}"><b>${String.fromCharCode(65 + i)}.</b>${c.buoc[i]}</button>`).join('');
+      $('#xepRa').querySelectorAll('button').forEach(b => b.onclick = () => { if(+b.dataset.k < tam.chac || tam.khoa) return; tam.seq.splice(+b.dataset.k, 1); tam.ve(); });
+      box.querySelectorAll('#xepVao .buoc').forEach(b => { const da = tam.seq.includes(+b.dataset.i); b.disabled = da; b.classList.toggle('da', da); });
+      $('#nutBoCuoi').disabled = tam.khoa || tam.seq.length <= tam.chac;
+    };
+    box.querySelectorAll('#xepVao .buoc').forEach(b => b.onclick = () => { tam.seq.push(+b.dataset.i); tam.ve(); });
+    $('#nutBoCuoi').onclick = () => { tam.seq.pop(); tam.ve(); };
+    tam.ve();
+  } else if(c.kieu === 'doichieu'){
+    $('#nutXong').onclick = () => doiChieu(c);
+    $('#nutGoiDC').onclick = () => { const ph = $('#phanHoi'); ph.className = 'phan-hoi nhe'; ph.innerHTML = `<h4>Gợi ý</h4><div>${c.goi1}</div>${theKT(c)}`; };
+  }
+  box.querySelectorAll('input.o-dau').forEach(i => {
+    i.onclick = () => { if(!i.readOnly){ i.value = i.value === '+' ? '−' : '+'; i.classList.remove('sai'); } };
+    i.oninput = () => { const ch = i.value.slice(-1); i.value = ch === '+' ? '+' : /[-\u2212\u2013]/.test(ch) ? '−' : ''; };
+  });
+  if($('#nutDoiDau')){
+    const oSo = [...box.querySelectorAll('input.o:not(.o-dau)')];
+    tam.oChon = oSo[0];
+    oSo.forEach(i => i.addEventListener('focus', () => { tam.oChon = i; }));
+    $('#nutDoiDau').onmousedown = e => e.preventDefault();
+    $('#nutDoiDau').onclick = () => { let i = tam.oChon; if(!i || i.readOnly) i = oSo.find(x => !x.readOnly); if(!i) return; const v = i.value.trim(); i.value = /^[-\u2212\u2013]/.test(v) ? v.slice(1) : '-' + v; i.focus(); };
+  }
+  box.querySelectorAll('input.o').forEach(i => i.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); kiem(); } }));
+  if($('#nutKiem')) $('#nutKiem').onclick = kiem;
+}
+function theKT(c){ return `<details class="the"><summary>Xem lại thẻ kiến thức: ${esc((DATA.ktTitle[c.kt] || '').replace(/<[^>]+>/g, ''))}</summary>${ktCard(c.kt)}</details>`; }
+
+function layTraLoi(c){
+  const box = $('#cau');
+  if(c.kieu === 'mc'){ if(tam.chon === undefined) return null; return {text: String.fromCharCode(65 + tam.chon), i: tam.chon}; }
+  if(c.kieu === 'ds'){ if(tam.ds.some(v => v === null)) return null; return {text: tam.ds.map((v, i) => 'abcd'[i] + (v ? 'Đ' : 'S')).join(' '), v: tam.ds.slice()}; }
+  if(c.kieu === 'fill'){ const v = [...box.querySelectorAll('input.o')].map(x => x.value.trim()); if(v.some(x => !x)) return null; return {text: v.map((x, i) => (c.o.length > 1 ? c.o[i].nhan + ' ' : '') + x).join('; '), v}; }
+  if(c.kieu === 'xep'){ if(tam.seq.length < c.buoc.length) return null; return {text: tam.seq.map(i => String.fromCharCode(65 + i)).join('-'), v: tam.seq.slice()}; }
+  return null;
+}
+function chamTung(c, tl){
+  if(c.kieu === 'xep') return [tl.v.every((i, k) => i === c.dapAn[k])];
+  if(c.hoanDoi){ // các đáp số viết theo thứ tự nào cũng được
+    const con = c.o.map(o => chuanSo(o.dapAn[0]));
+    return tl.v.map(v => { const k = con.indexOf(chuanSo(v)); if(k < 0) return false; con.splice(k, 1); return true; });
+  }
+  if(c.kieu === 'mc') return [tl.text === c.dapAn];
+  if(c.kieu === 'ds') return c.y.map((y, i) => tl.v[i] === y.dung);
+  if(c.kieu === 'fill') return c.o.map((o, i) => dungO(o, tl.v[i]));
+  return [false];
+}
+function dapAnText(c){
+  if(c.kieu === 'mc') return `<b>${c.dapAn}.</b> ${c.options[c.dapAn.charCodeAt(0) - 65]}`;
+  if(c.kieu === 'ds') return c.y.map((y, i) => `${'abcd'[i]}) <b>${y.dung ? 'Đúng' : 'Sai'}</b>`).join(' · ');
+  if(c.kieu === 'xep') return `<b>${c.dapAn.map(i => String.fromCharCode(65 + i)).join(' → ')}</b>`;
+  if(c.mau) return 'lần lượt các ô là ' + c.o.map(o => `<b>${dinhDangSo(o.dapAn[0])}</b>`).join('; ');
+  if(c.kieu === 'fill') return c.o.map(o => `${o.nhan} <b>${o.loai === 'so' ? dinhDangSo(o.dapAn[0]) : o.dapAn[0].replace(/\^(\d+)/g, '<sup>$1</sup>').replace(/\./g, ' · ')}</b>${o.donVi ? ' ' + o.donVi : ''}`).join('; ');
+  return '';
+}
+
+function kiem(){
+  const c = CAU[st.cur];
+  const tl = layTraLoi(c);
+  const ph = $('#phanHoi');
+  if(!tl){ ph.className = 'phan-hoi sai'; ph.innerHTML = c.kieu === 'ds' ? '<h4>Em chưa chọn đủ bốn ý.</h4>Chọn Đúng hoặc Sai cho cả a), b), c), d) rồi bấm <em>Kiểm tra</em>.' : c.kieu === 'xep' ? '<h4>Em chưa xếp đủ các bước.</h4>Bấm lần lượt cho hết các bước rồi bấm <em>Kiểm tra</em>.' : '<h4>Em chưa trả lời đủ.</h4>Hãy chọn hoặc điền đáp số rồi bấm <em>Kiểm tra</em>.'; return; }
+  if(c.kieu === 'fill'){
+    const loi = c.o.map((o, i) => (o.loai === 'so' && chuanSo(tl.v[i]) === null) || (o.loai === 'dau' && chuanDau(tl.v[i]) === null) || (o.loai === 'ptnt' && chuanPtnt(tl.v[i]) === null) ? i : -1).filter(i => i >= 0);
+    if(loi.length){
+      ph.className = 'phan-hoi sai';
+      ph.innerHTML = `<h4>Máy chưa đọc được câu trả lời ${loi.map(i => c.o[i].nhan).join(', ')}.</h4>` + (c.o[loi[0]].loai === 'ptnt' ? 'Gõ tích các thừa số nguyên tố, dùng dấu chấm cho phép nhân và <code>^</code> cho số mũ, ví dụ <code>2^3.5.13</code>.' : 'Chỉ cần gõ số nguyên, không gõ chữ. Số âm gõ dấu trừ ở trước, ví dụ <code>-13</code>; số lớn có thể gõ <code>18000000</code> hoặc <code>18 000 000</code>.');
+      loi.forEach(i => $('#o' + i).classList.add('sai'));
+      return;
+    }
+  }
+  const lg = logCua(c.id);
+  lg.tries += 1;
+  const tung = chamTung(c, tl);
+  const ok = tung.every(Boolean);
+  const box = $('#cau');
+  if(ok){
+    lg.ok = true; luu();
+    ph.className = 'phan-hoi dung';
+    ph.innerHTML = `<h4>Đúng rồi!${lg.tries === 1 ? ' Đúng ngay lần đầu.' : ` (lần thử thứ ${lg.tries})`}</h4><div class="loi-giai"><strong>${c.kieu === 'mc' ? 'Giải thích' : 'Lời giải'}:</strong><br>${c.giai}</div>
+      <div class="hang"><button type="button" id="nutTiep">${nhanTiep()}</button></div>`;
+    $('#nutKiem').disabled = true;
+    if(c.kieu === 'mc') box.querySelectorAll('.lua button').forEach(b => { b.disabled = true; if(String.fromCharCode(65 + +b.dataset.i) === c.dapAn) b.classList.add('dung'); });
+    if(c.kieu === 'ds') box.querySelectorAll('.ds-hang').forEach(hg => { hg.classList.remove('sai'); hg.classList.add('dung'); hg.querySelectorAll('button').forEach(b => b.disabled = true); });
+    if(c.kieu === 'xep'){ tam.khoa = true; $('#xepVao').classList.add('da-xong'); $('#nutBoCuoi').classList.add('da-xong'); tam.chac = tam.seq.length; tam.ve(); }
+    if($('#nutDoiDau')) $('#nutDoiDau').disabled = true;
+    if(c.kieu === 'fill') box.querySelectorAll('input.o').forEach(i => { i.readOnly = true; i.classList.remove('sai'); i.classList.add('dung'); });
+    $('#nutTiep').onclick = tiep;
+    $('#nutTiep').scrollIntoView({behavior: 'smooth', block: 'center'});
+  } else {
+    lg.wrong.push(tl.text); luu();
+    ph.className = 'phan-hoi sai';
+    const soSai = tung.filter(x => !x).length;
+    let h = `<h4>Chưa đúng (lần thử ${lg.tries}).${tung.length > 1 ? ` Còn ${soSai}/${tung.length} ý chưa đúng – ý sai được tô đỏ.` : ''} Em xem gợi ý rồi làm lại nhé.</h4>`;
+    if(lg.tries >= 3){
+      h += `<div class="goi"><strong>Gợi ý 1 (kiến thức):</strong> ${c.goi1}</div><div class="goi"><strong>Gợi ý 2 (cách làm):</strong> ${c.goi2}</div>
+            <div class="goi"><strong>Lời giải:</strong><div class="loi-giai">${c.giai}</div><div style="margin-top:.4rem"><strong>Đáp án:</strong> ${dapAnText(c)}</div><div style="margin-top:.3rem;color:var(--muted)">Em nhập / chọn lại đúng đáp án này để qua câu.</div></div>`;
+    } else if(lg.tries === 2){
+      h += `<div class="goi"><strong>Gợi ý 1 (kiến thức):</strong> ${c.goi1}</div><div class="goi"><strong>Gợi ý 2 (cách làm):</strong> ${c.goi2}</div>${theKT(c)}`;
+    } else {
+      h += `<div class="goi"><strong>Gợi ý 1 (kiến thức):</strong> ${c.goi1}</div>${theKT(c)}`;
+    }
+    ph.innerHTML = h;
+    if(c.kieu === 'mc'){ box.querySelectorAll('.lua button').forEach(b => { if(+b.dataset.i === tl.i){ b.classList.remove('chon'); b.classList.add('sai'); } }); tam.chon = undefined; }
+    if(c.kieu === 'xep'){ let k = 0; while(tam.seq[k] === c.dapAn[k]) k += 1; tam.chac = k; tam.seq = tam.seq.slice(0, k); tam.ve(); ph.querySelector('h4').insertAdjacentHTML('afterend', `<div>${k ? `Em đã xếp đúng ${k} bước đầu (tô xanh). Xếp tiếp các bước còn lại.` : 'Bước đầu tiên chưa đúng. Em xếp lại từ đầu.'}</div>`); }
+    if(c.kieu === 'ds'){ box.querySelectorAll('.ds-hang').forEach(hg => { const i = +hg.dataset.y; if(tung[i]){ hg.classList.add('dung'); hg.querySelectorAll('button').forEach(b => b.disabled = true); } else { hg.classList.add('sai'); hg.querySelectorAll('button').forEach(b => b.classList.remove('chon')); tam.ds[i] = null; } }); }
+    if(c.kieu === 'fill'){ box.querySelectorAll('input.o').forEach(inp => { const i = +inp.dataset.i; if(tung[i]){ inp.readOnly = true; inp.classList.remove('sai'); inp.classList.add('dung'); } else { inp.classList.add('sai'); } }); const dau = [...box.querySelectorAll('input.o')].find(i => !i.readOnly); if(dau) dau.focus(); }
+    ph.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+  }
+}
+function doiChieu(c){
+  const lg = logCua(c.id);
+  lg.tries = Math.max(lg.tries, 1); luu();
+  const ph = $('#phanHoi');
+  ph.className = 'phan-hoi nhe';
+  ph.innerHTML = `<h4>Lời giải mẫu</h4><div class="loi-giai">${c.giai}</div>
+    <div class="goi"><strong>Tự đánh giá bài của em</strong> (đánh dấu những điều em đã làm được):<div class="tieu-chi">` +
+    c.tieuChi.map((t, i) => `<label><input type="checkbox" data-i="${i}"> <span>${t}</span></label>`).join('') +
+    `</div></div><div class="hang"><button type="button" id="nutDaDC">Đã đối chiếu – ${nhanTiep()}</button></div>`;
+  $('#nutXong').disabled = true;
+  $('#nutDaDC').onclick = () => {
+    const tick = [...ph.querySelectorAll('input[type=checkbox]')].filter(x => x.checked).length;
+    lg.ok = true; lg.doiChieu = true; lg.tick = tick; lg.tongTC = c.tieuChi.length; luu(); tiep();
+  };
+  ph.scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+// ---------- làm lại các câu sai ----------
+// "Câu sai" = câu máy chấm mà em từng trả lời sai ít nhất một lần (đã đúng sau vài lần thử, hoặc đang làm dở).
+function cauSai(){ return CAU.map((c, i) => i).filter(i => { const l = st.log[CAU[i].id]; return !!(l && !l.doiChieu && l.wrong && l.wrong.length); }); }
+// "Câu chưa làm" = câu chưa hoàn thành và chưa từng trả lời sai (câu đang dở mà đã sai thuộc nhóm "câu sai").
+function cauChuaLam(){ return CAU.map((c, i) => i).filter(i => { const l = st.log[CAU[i].id]; return !(l && l.ok) && !(l && l.wrong && l.wrong.length); }); }
+function nhanTiep(){ if(st.vong) return st.vong.vt + 1 < st.vong.ds.length ? (st.vong.loai === 'chua' ? 'Câu chưa làm tiếp theo →' : 'Câu sai tiếp theo →') : 'Xem kết quả →'; return st.cur + 1 < N ? 'Câu tiếp theo →' : 'Xem tổng kết →'; }
+function lichSuText(l){
+  if(!l || !l.lichSu || !l.lichSu.length) return '';
+  const cu = l.lichSu.map(x => `${x.ok ? `đúng sau ${x.tries} lần` : `thử ${x.tries} lần chưa đúng`}${x.wrong && x.wrong.length ? ` – sai: ${x.wrong.map(esc).join(' | ')}` : ''}`).join('; ');
+  return ` <span class="lich-su">· đã làm lại ${l.lichSu.length} lần; trước đó: ${cu}</span>`;
+}
+function batDauLamLaiSai(){
+  const ds = cauSai();
+  if(!ds.length){ alert('Hiện không có câu nào em từng trả lời sai – làm tốt lắm!'); return; }
+  if(!confirm(`Làm lại ${ds.length} câu em từng trả lời sai? Kết quả cũ của các câu này vẫn được giữ trong nhật kí.`)) return;
+  ds.forEach(i => { const lg = logCua(CAU[i].id); (lg.lichSu = lg.lichSu || []).push({tries: lg.tries, wrong: lg.wrong, ok: lg.ok}); lg.tries = 0; lg.wrong = []; lg.ok = false; });
+  st.soVong = (st.soVong || 0) + 1;
+  batDauVong({loai: 'sai', ds: ds, lan: st.soVong});
+}
+function batDauLamChua(){
+  const ds = cauChuaLam();
+  if(!ds.length){ alert('Em đã làm hết các câu rồi – không còn câu nào chưa làm!'); return; }
+  if(!confirm(`Làm lần lượt ${ds.length} câu em chưa làm?`)) return;
+  batDauVong({loai: 'chua', ds: ds, lan: 0});
+}
+function batDauVong(v){
+  st.vong = {loai: v.loai, ds: v.ds, vt: 0, lan: v.lan, veCur: st.cur, veXong: !!st.xong};
+  st.ketLai = null; st.xong = false; st.cur = v.ds[0]; luu();
+  document.querySelectorAll('.modal').forEach(m => m.classList.remove('hien'));
+  hienMan('manLT'); render();
+}
+function ketThucVong(){
+  const v = st.vong; let dung1 = 0, nhieu = 0;
+  v.ds.forEach(i => { const l = st.log[CAU[i].id]; if(l && l.ok && l.tries === 1) dung1 += 1; else nhieu += 1; });
+  st.ketLai = {loai: v.loai || 'sai', lan: v.lan, tong: v.ds.length, dung1: dung1, nhieu: nhieu};
+  st.vong = null;
+  const chuaXong = c => !(st.log[c.id] && st.log[c.id].ok);
+  let i = CAU.findIndex((c, k) => k >= v.veCur && chuaXong(c)); if(i < 0) i = CAU.findIndex(chuaXong);
+  st.cur = i >= 0 ? i : v.veCur; st.xong = v.veXong || i < 0; luu(); hienKet();
+}
+function capNhatKet(){
+  const xongHet = CAU.every(c => st.log[c.id] && st.log[c.id].ok);
+  $('#manKet h3').textContent = xongHet ? 'Em đã hoàn thành toàn bộ bài luyện tập!' : !st.ketLai ? 'Em đã đi hết bài, nhưng còn câu chưa xong!' : st.ketLai.loai === 'chua' ? 'Em đã làm xong các câu chưa làm!' : 'Em đã làm lại xong các câu sai!';
+  let h = '';
+  if(st.ketLai){ const k = st.ketLai; h += k.loai === 'chua'
+    ? `<div class="ket-lai">📝 <strong>Vòng làm các câu chưa làm:</strong> ${k.dung1}/${k.tong} câu đúng ngay lần đầu${k.nhieu ? `, ${k.nhieu} câu phải thử lại – em có thể bấm "Làm lại các câu sai" để luyện thêm.` : ' – tuyệt vời!'}</div>`
+    : `<div class="ket-lai">🔁 <strong>Vòng làm lại câu sai lần ${k.lan}:</strong> ${k.dung1}/${k.tong} câu đúng ngay lần đầu${k.nhieu ? `, còn ${k.nhieu} câu vẫn phải thử lại – em có thể làm lại tiếp những câu này.` : ' – tuyệt vời, em đã nắm chắc các câu từng sai!'}</div>`; }
+  if(!xongHet){ const conLai = CAU.filter(c => !(st.log[c.id] && st.log[c.id].ok)).length; h += `<div class="hang"><button type="button" id="nutTiepTuc">Tiếp tục luyện (còn ${conLai} câu chưa xong) →</button></div>`; }
+  $('#ketLai').innerHTML = h;
+  if($('#nutTiepTuc')) $('#nutTiepTuc').onclick = () => { if(st.log[CAU[st.cur].id] && st.log[CAU[st.cur].id].ok){ const i = CAU.findIndex(c => !(st.log[c.id] && st.log[c.id].ok)); if(i >= 0) st.cur = i; } st.xong = false; luu(); hienMan('manLT'); render(); };
+  capNhatNutSai();
+}
+function capNhatNutSai(){
+  const n = cauSai().length;
+  document.querySelectorAll('.nut-lai-sai').forEach(b => { b.disabled = !n; b.textContent = n ? `🔁 Làm lại ${n} câu sai` : '🔁 Chưa có câu sai để làm lại'; });
+  const m = cauChuaLam().length;
+  document.querySelectorAll('.nut-chua-lam').forEach(b => { b.disabled = !m; b.textContent = m ? `📝 Làm ${m} câu chưa làm` : '📝 Đã làm hết các câu'; });
+}
+function tiep(){
+  if(st.vong){ if(st.vong.vt + 1 < st.vong.ds.length){ st.vong.vt += 1; st.cur = st.vong.ds[st.vong.vt]; luu(); render(); window.scrollTo(0, 0); } else ketThucVong(); return; }
+  if(st.cur + 1 < N){ st.cur += 1; luu(); render(); window.scrollTo(0, 0); }
+  else { st.xong = true; luu(); hienKet(); }
+}
+
+// ---------- tổng kết / nhật kí ----------
+function thongKe(){
+  const t = {lam: 0, dung1: 0, nhieu: 0, dc: 0, theoDang: {}, theoKT: {}};
+  DANG.forEach(d => t.theoDang[d.key] = {tong: 0, lam: 0, dung1: 0, nhieu: 0, dc: 0});
+  CAU.forEach(c => {
+    const td = t.theoDang[c.dang]; td.tong += 1;
+    if(!t.theoKT[c.kt]) t.theoKT[c.kt] = {lam: 0, nhieu: 0};
+    const l = st.log[c.id]; if(!l || !l.ok) return;
+    t.lam += 1; td.lam += 1;
+    if(l.doiChieu){ t.dc += 1; td.dc += 1; return; }
+    t.theoKT[c.kt].lam += 1;
+    if(l.tries === 1){ t.dung1 += 1; td.dung1 += 1; } else { t.nhieu += 1; td.nhieu += 1; t.theoKT[c.kt].nhieu += 1; }
+  });
+  return t;
+}
+function hienKet(){
+  const t = thongKe();
+  hienMan('manKet');
+  $('#ketSo').textContent = `${t.dung1} / ${N - CAU.filter(c => c.kieu === 'doichieu').length}`;
+  $('#ketTom').innerHTML = `câu máy chấm đúng ngay lần đầu · ${t.nhieu} câu phải thử lại.`;
+  capNhatKet();
+}
+function goiY(t){
+  const yeu = Object.keys(t.theoKT).filter(k => { const x = t.theoKT[k]; return x.lam >= 2 && x.nhieu / x.lam >= 0.5; })
+    .sort((a, b) => t.theoKT[b].nhieu / t.theoKT[b].lam - t.theoKT[a].nhieu / t.theoKT[a].lam);
+  if(!yeu.length) return t.lam ? '<p>Các phần đã làm đều ổn – em làm tốt lắm!</p>' : '';
+  return '<p><strong>Nên ôn lại thẻ kiến thức:</strong></p><ul>' + yeu.slice(0, 5).map(k => { const x = t.theoKT[k];
+    return `<li>${esc((DATA.ktTitle[k] || '').replace(/<[^>]+>/g, ''))} <small>(${x.nhieu}/${x.lam} câu phải thử lại)</small></li>`; }).join('') + '</ul>';
+}
+function hienNK(){
+  const t = thongKe();
+  $('#nkTong').innerHTML = `<div class="tong"><strong>Tổng kết:</strong> đã làm ${t.lam}/${N} câu · đúng ngay lần đầu: <strong>${t.dung1}</strong> · phải thử lại: <strong>${t.nhieu}</strong>${goiY(t)}</div>`;
+  let h = '';
+  DANG.forEach(d => {
+    const cs = CAU.filter(c => c.dang === d.key);
+    const x = t.theoDang[d.key];
+    h += `<details${x.lam ? ' open' : ''}><summary><strong>${esc(d.ten)}</strong> <small>(${x.lam}/${x.tong} câu, ${x.nhieu} câu thử lại)</small></summary>`;
+    cs.forEach(c => {
+      const l = st.log[c.id];
+      if(!l || (!l.ok && !l.tries)) { h += `<div class="nk-dong chua">Câu ${c.id}: ${l && l.lichSu ? 'chờ làm lại' : 'chưa làm'}${lichSuText(l)}</div>`; return; }
+      if(l.doiChieu){ h += `<div class="nk-dong dc">Câu ${c.id}: đã đối chiếu lời giải mẫu (tự đánh giá đạt ${l.tick}/${l.tongTC} tiêu chí)</div>`; return; }
+      const sai = l.wrong.length ? ` (trả lời sai: ${l.wrong.map(esc).join(' | ')})` : '';
+      if(l.ok) h += `<div class="nk-dong ${l.tries === 1 ? 'ok1' : 'okn'}">Câu ${c.id}: đúng sau ${l.tries} lần${sai}${lichSuText(l)}</div>`;
+      else h += `<div class="nk-dong okn">Câu ${c.id}: đang làm, đã thử ${l.tries} lần${sai}${lichSuText(l)}</div>`;
+    });
+    h += '</details>';
+  });
+  $('#nkDanhSach').innerHTML = h;
+  capNhatNutSai();
+  $('#modalNK').classList.add('hien');
+}
+function hienML(){
+  const t = thongKe();
+  $('#mlDanhSach').innerHTML = DANG.map((d, k) => { const x = t.theoDang[d.key];
+    const cl = x.lam === x.tong ? 'xong' : (CAU[st.cur].dang === d.key ? 'dang' : '');
+    const cs = CAU.filter(c => c.dang === d.key);
+    return `<button type="button" class="${cl}" data-k="${d.key}">${esc(d.ten)}<br><small>Câu ${cs[0].id} – ${cs[cs.length - 1].id} · đã làm ${x.lam}/${x.tong} câu</small></button>`; }).join('');
+  $('#mlDanhSach').querySelectorAll('button').forEach(b => b.onclick = () => {
+    const key = b.dataset.k;
+    let i = CAU.findIndex(c => c.dang === key && !(st.log[c.id] && st.log[c.id].ok));
+    if(i < 0) i = CAU.findIndex(c => c.dang === key);
+    if(st.vong && !confirm(st.vong.loai === 'chua' ? 'Em đang làm các câu chưa làm. Thoát vòng này để chuyển sang phần khác?' : 'Em đang làm lại các câu sai. Thoát vòng làm lại để chuyển sang phần này?')) return;
+    st.vong = null; st.cur = i; st.xong = false; luu(); $('#modalML').classList.remove('hien'); hienMan('manLT'); render();
+  });
+  $('#modalML').classList.add('hien');
+}
+function lamLai(){
+  if(!confirm('Xoá toàn bộ tiến độ và nhật kí để làm lại từ đầu?')) return;
+  st = {cur: 0, log: {}, xong: false}; luu();
+  location.reload();
+}
+$('#nutNhatKi').onclick = hienNK; $('#nutXemNK2').onclick = hienNK;
+$('#nutDongNK').onclick = () => $('#modalNK').classList.remove('hien');
+$('#nutMucLuc').onclick = () => { if($('#manKT').classList.contains('hien') && $('#nutBatDau').disabled){ alert('Em đọc hết phần kiến thức trước đã nhé.'); return; } hienML(); };
+$('#nutDongML').onclick = () => $('#modalML').classList.remove('hien');
+$('#nutLamLai').onclick = lamLai; $('#nutLamLai2').onclick = lamLai;
+$('#nutLaiSai').onclick = batDauLamLaiSai; $('#nutLaiSai2').onclick = batDauLamLaiSai;
+$('#nutChuaLam').onclick = batDauLamChua; $('#nutChuaLam2').onclick = batDauLamChua; capNhatNutSai();
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if(e.target === m) m.classList.remove('hien'); }));
+setupKT();
+</script>
+<!-- phap-ly:dau (do phap-ly/phap_ly.py chèn, đừng sửa tay) -->
+<style>#ct-phap-ly{clear:both;margin:40px 0 0;padding:18px 16px 84px;border-top:1px solid #dde3ee;background:#f7f9fc;color:#5b6475;font:13px/1.6 system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;text-align:center}#ct-phap-ly p{margin:2px auto;max-width:980px;color:inherit;font:inherit}#ct-phap-ly a{color:#2f5fb3;text-decoration:underline;text-underline-offset:2px}#ct-phap-ly a:hover{color:#163f86}#ct-phap-ly .ct-dam{font-weight:600;color:#3b4456}@media print{#ct-phap-ly{margin-top:16px;padding:6px 0 0;background:none;font-size:8.5pt}}</style>
+<footer id="ct-phap-ly" role="contentinfo">
+<p><span class="ct-dam">© 2026 Nhóm giao-duc-pho-thong</span> · Tài liệu miễn phí cho <b>dạy và học</b>, <b>không</b> dùng cho mục đích thương mại. Người dùng tự chịu trách nhiệm khi sử dụng.</p>
+<p><a href="../../dieu-khoan-su-dung.html" data-may="../../../phap-ly/dieu-khoan-su-dung.html">Điều khoản sử dụng</a> · <a href="../../ban-quyen.html" data-may="../../../phap-ly/ban-quyen.html">Bản quyền</a> · Nội dung gốc theo giấy phép <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.vi" rel="license noopener" target="_blank">CC BY-NC-SA 4.0</a> · Nội dung trích từ SGK thuộc Nhà xuất bản Giáo dục Việt Nam và các tác giả.</p>
+</footer>
+<script>(function(f){if(location.protocol!=='file:')return;f.querySelectorAll('a[data-may]').forEach(function(a){a.href=a.dataset.may})})(document.getElementById('ct-phap-ly'));</script>
+<!-- phap-ly:cuoi -->
+<!-- gop-y:dau (do gop-y/gan_gop_y.py chèn, đừng sửa tay) -->
+<script id="gop-y-nap" data-may="../../../gop-y/gop-y.js" data-web="../../gop-y/gop-y.js" data-loai="practice" data-mon="toan" data-tep="lop-6/bài tập/toán/toan-lop-6-on-tap-cuoi-ki-1-thcs-dong-hai-luyen-tap.html" data-nguon="lop-6/bài tập/toán/toan-lop-6-on-tap-cuoi-ki-1-thcs-dong-hai-luyen-tap-ke-hoach.md" data-phien-ban="e724526244cf">(function(n){var L=window.__gopYLoi=[];addEventListener('error',function(e){if(L.length<8&&e.message)L.push({t_s:0,message:String(e.message).slice(0,300),source:(e.filename||'').split('/').pop()+':'+(e.lineno||'')})});var d=n.dataset,m=location.protocol==='file:',s=document.createElement('script');s.defer=true;s.src=m?d.may:d.web;s.onerror=function(){var t=document.createElement('script');t.src=m?d.web:d.may;document.head.appendChild(t)};document.head.appendChild(s)})(document.currentScript);</script>
+<!-- gop-y:cuoi -->
+<!-- thong-ke:dau (do thong-ke/gan_khach.py chèn, đừng sửa tay) -->
+<script id="thong-ke-nap" data-may="../../../thong-ke/khach.js" data-web="../../thong-ke/khach.js" data-lop="6">(function(n){var d=n.dataset,s=document.createElement('script');s.defer=true;s.src=location.protocol==='file:'?d.may:d.web;document.head.appendChild(s)})(document.currentScript);</script>
+<!-- thong-ke:cuoi -->
+</body>
+</html>
